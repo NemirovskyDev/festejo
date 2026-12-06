@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:5173`. A configuração `festejo` em `.claude/launch.json` usa a porta 5180.
+O site abre em `http://localhost:5173`.
 
 Sem configurar nada, tudo funciona. Para ter ideias de decoração geradas por IA, suba o worker (seção "IA" abaixo).
 
@@ -95,8 +95,8 @@ src/
   styles/           Tokens (cores, tipografia, espaçamento) e estilos globais
 worker/             Worker de IA (Node + PiAgent), roda separado do site
 scripts/            capturar-exemplo.ts: grava uma cópia fixa dos fornecedores do plano de exemplo
-video/              Projeto do vídeo de pitch (HyperFrames): cenas em compositions/, roteiro em SPEC.md
-docs/               Textos do site, andamento da construção e o pitch (vídeo e roteiro de fala)
+video/              Projeto do vídeo de pitch (HyperFrames): cenas em compositions/, estilos e fontes em assets/
+docs/               Textos do site e o pitch (vídeo e roteiro de fala)
 .github/            CI e modelos de issue e de pull request
 ```
 
@@ -163,9 +163,7 @@ O GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request: l
 | [`PRODUCT.md`](PRODUCT.md) | Produto, público, tom e princípios |
 | [`DESIGN.md`](DESIGN.md) | Sistema de design: cores, tipografia, componentes e regras |
 | [`docs/CONTEUDO.md`](docs/CONTEUDO.md) | Estrutura das páginas e todos os textos do site |
-| [`docs/PROGRESSO.md`](docs/PROGRESSO.md) | O que está pronto e o que falta |
 | [`docs/pitch/ROTEIRO-FALA.md`](docs/pitch/ROTEIRO-FALA.md) | Fala da apresentação, sincronizada com o vídeo |
-| [`video/SPEC.md`](video/SPEC.md) | Roteiro técnico do vídeo: cenas, tempos, cores e movimento |
 | [`worker/README.md`](worker/README.md) | Como subir e proteger o worker de IA |
 
 ## Créditos e licenças

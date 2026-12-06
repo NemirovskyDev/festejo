@@ -36,3 +36,13 @@ video/.hyperframes/
 video/renders/
 video/.thumbnails/
 
+
+# Auxiliares de desenvolvimento (ficam só na máquina de quem desenvolve)
+.claude/
+.impeccable/
+docs/PROGRESSO.md
+video/CLAUDE.md
+video/AGENTS.md
+video/STORYLINES.md
+video/SPEC.md
+video/REVIEW.md
