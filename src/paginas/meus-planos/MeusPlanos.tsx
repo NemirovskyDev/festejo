@@ -1,10 +1,10 @@
 import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Icone } from '../componentes/Icone'
-import { apagarPlano, listarPlanos, type PlanoSalvo } from '../lib/armazenamento'
-import { montarChecklist } from '../lib/festa/checklist'
-import { doTipo, formatarDataFesta, tituloDoPlano } from '../lib/festa/tipos'
-import { useTitulo } from '../lib/useTitulo'
+import { Icone } from '../../componentes/Icone'
+import { apagarPlano, listarPlanos, type PlanoSalvo } from '../../servicos/armazenamento'
+import { montarChecklist } from '../../dominio/checklist'
+import { doTipo, formatarDataFesta, tituloDoPlano } from '../../dominio/tipos'
+import { useTitulo } from '../../utilitarios/useTitulo'
 import './MeusPlanos.css'
 
 const atualizadoEm = (iso: string) => {

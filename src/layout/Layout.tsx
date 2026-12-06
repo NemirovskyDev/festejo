@@ -2,12 +2,12 @@ import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import './Layout.css'
 
-// Sob demanda: GSAP e Lenis fora do pacote principal (ver lib/rolagemSuave.ts).
-type ModuloRolagem = typeof import('../lib/rolagemSuave')
+// Sob demanda: GSAP e Lenis fora do pacote principal (ver utilitarios/rolagemSuave.ts).
+type ModuloRolagem = typeof import('../utilitarios/rolagemSuave')
 /** Preenchido quando o módulo chega; antes disso não há Lenis nem gatilhos dela para atualizar. */
 let rolagem: ModuloRolagem | undefined
 const carregarRolagem = () =>
-  import('../lib/rolagemSuave').then((m) => {
+  import('../utilitarios/rolagemSuave').then((m) => {
     rolagem = m
     return m
   })

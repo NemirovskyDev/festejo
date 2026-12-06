@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { ESPACOS, MAX_CONVIDADOS, NOME_ESPACO, NOME_TIPO, TIPOS_FESTA } from '../src/lib/festa/constantes.ts'
+import { ESPACOS, MAX_CONVIDADOS, NOME_ESPACO, NOME_TIPO, TIPOS_FESTA } from '../src/dominio/constantes.ts'
 
 /**
- * O pedido que o site manda (ver `montarPedido` em src/lib/agente.ts). Só números e listas fechadas:
+ * O pedido que o site manda (ver `montarPedido` em src/servicos/agente.ts). Só números e listas fechadas:
  * nada de texto livre, endereço, nome ou data, então não há como injetar instrução no prompt.
  */
 export const PedidoSchema = z

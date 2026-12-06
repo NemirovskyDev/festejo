@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react'
 import { CircleMarker, MapContainer, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
-import type { Fornecedor } from '../../lib/osm'
-import { NOME_CATEGORIA_FORNECEDOR } from '../../lib/osm'
+import type { Fornecedor } from '../../../servicos/osm'
+import { NOME_CATEGORIA_FORNECEDOR } from '../../../servicos/osm'
 
 /**
  * Mapa dos fornecedores. Fica num arquivo próprio para o Leaflet (≈150 kB) só baixar quando o plano abre.

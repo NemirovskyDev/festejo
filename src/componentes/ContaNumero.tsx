@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { suavizar } from '../lib/suavizar'
+import { suavizar } from '../utilitarios/suavizar'
 
 /**
  * Número que sobe contando. Adaptado do CountUp da React Bits (reactbits.dev, MIT + Commons Clause), no modo

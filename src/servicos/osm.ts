@@ -1,5 +1,5 @@
 import { config, z } from 'zod'
-import type { Coordenadas, TipoFesta } from './festa/tipos'
+import type { Coordenadas, TipoFesta } from '../dominio/tipos'
 
 // Antes de criar qualquer schema: o zod decide na construção se compila com new Function (ver festa/tipos.ts).
 config({ jitless: true })

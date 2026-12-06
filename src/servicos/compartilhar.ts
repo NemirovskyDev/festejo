@@ -1,4 +1,4 @@
-import { RespostasSchema, type Respostas } from './festa/tipos'
+import { RespostasSchema, type Respostas } from '../dominio/tipos'
 
 /**
  * Link de compartilhamento: as respostas vão codificadas no fragmento (#) da URL.

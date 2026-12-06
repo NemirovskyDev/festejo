@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import type { AddressInfo } from 'node:net'
 import { after, before, describe, it } from 'node:test'
-import { IDEIAS_RESERVA } from '../src/lib/festa/decoracao.ts'
+import { IDEIAS_RESERVA } from '../src/dominio/decoracao.ts'
 import type { Pedido } from './pedido.ts'
 import { criarServidor, type OpcoesServidor } from './servidor.ts'
 

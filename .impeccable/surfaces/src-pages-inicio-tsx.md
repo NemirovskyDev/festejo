@@ -1,8 +1,8 @@
 ---
 version: 1
 slug: "src-pages-inicio-tsx"
-primary_target: "src/pages/Inicio.tsx"
-related_targets: ["src/pages/Planejar.tsx","src/pages/Plano.tsx","src/pages/MeusPlanos.tsx"]
+primary_target: "src/paginas/inicio/Inicio.tsx"
+related_targets: ["src/paginas/planejar/Planejar.tsx","src/paginas/plano/Plano.tsx","src/paginas/meus-planos/MeusPlanos.tsx"]
 ---
 
 Escopo: página inicial do Festejo (`/`), modo Persuade. As rotas `/planejar`, `/plano/:id` e `/meus-planos` herdam o mesmo mundo (modo Operate).

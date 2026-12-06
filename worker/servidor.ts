@@ -1,5 +1,5 @@
 import http from 'node:http'
-import type { Ideia } from '../src/lib/festa/decoracao.ts'
+import type { Ideia } from '../src/dominio/decoracao.ts'
 import { chaveDoPedido, PedidoSchema, type Pedido } from './pedido.ts'
 
 /**

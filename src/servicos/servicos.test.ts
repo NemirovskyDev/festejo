@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { montarPedido, pedirDecoracao, urlDoAgente } from './agente'
 import { apagarPlano, criarPlano, lerPlano, lerRascunho, listarPlanos, salvarPlano, salvarRascunho } from './armazenamento'
 import { codificarRespostas, decodificarRespostas } from './compartilhar'
-import { IDEIAS_RESERVA } from './festa/decoracao'
-import type { Respostas } from './festa/tipos'
+import { IDEIAS_RESERVA } from '../dominio/decoracao'
+import type { Respostas } from '../dominio/tipos'
 import { ErroMapa, SERVIDORES_OVERPASS, buscarFornecedores, distanciaMetros, interpretarOverpass, montarConsultaOverpass } from './osm'
 
 const respostas: Respostas = {

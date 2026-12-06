@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Icone } from '../componentes/Icone'
-import { useTitulo } from '../lib/useTitulo'
+import { Icone } from '../../componentes/Icone'
+import { useTitulo } from '../../utilitarios/useTitulo'
 
 export default function NaoEncontrada() {
   useTitulo('Página não encontrada · Festejo')

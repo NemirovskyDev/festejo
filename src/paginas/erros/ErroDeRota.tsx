@@ -1,5 +1,5 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router-dom'
-import { useTitulo } from '../lib/useTitulo'
+import { useTitulo } from '../../utilitarios/useTitulo'
 
 /**
  * Tela de erro do roteador. Substitui o layout inteiro, então não depende de nada que possa ter falhado:

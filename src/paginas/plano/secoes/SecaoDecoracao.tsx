@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { pedirDecoracao, type ResultadoDecoracao } from '../../lib/agente'
-import { formatarReais } from '../../lib/festa/calculo'
-import type { Ideia } from '../../lib/festa/decoracao'
-import type { Respostas } from '../../lib/festa/tipos'
-import { Icone } from '../Icone'
+import { pedirDecoracao, type ResultadoDecoracao } from '../../../servicos/agente'
+import { formatarReais } from '../../../dominio/calculo'
+import type { Ideia } from '../../../dominio/decoracao'
+import type { Respostas } from '../../../dominio/tipos'
+import { Icone } from '../../../componentes/Icone'
 
 interface Props {
   respostas: Respostas

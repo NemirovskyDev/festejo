@@ -1,12 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
-import { Icone } from '../componentes/Icone'
-import { Passo, Passos } from '../componentes/Passos'
-import { montarPedido } from '../lib/agente'
-import { apagarRascunho, criarPlano, lerPlano, lerRascunho, salvarPlano, salvarRascunho, type PlanoSalvo } from '../lib/armazenamento'
-import { codificarRespostas } from '../lib/compartilhar'
-import { calcularPlano, formatarReais } from '../lib/festa/calculo'
+import { Icone } from '../../componentes/Icone'
+import { Passo, Passos } from '../../componentes/Passos'
+import { montarPedido } from '../../servicos/agente'
+import { apagarRascunho, criarPlano, lerPlano, lerRascunho, salvarPlano, salvarRascunho, type PlanoSalvo } from '../../servicos/armazenamento'
+import { codificarRespostas } from '../../servicos/compartilhar'
+import { calcularPlano, formatarReais } from '../../dominio/calculo'
 import {
   ALCOOL_PADRAO,
   CoordenadasSchema,
@@ -20,9 +20,9 @@ import {
   RespostasSchema,
   TIPOS_FESTA,
   type Respostas,
-} from '../lib/festa/tipos'
-import { ErroMapa, geocodificar } from '../lib/osm'
-import { useTitulo } from '../lib/useTitulo'
+} from '../../dominio/tipos'
+import { ErroMapa, geocodificar } from '../../servicos/osm'
+import { useTitulo } from '../../utilitarios/useTitulo'
 import './Planejar.css'
 
 /**

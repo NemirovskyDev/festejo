@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react'
-import { NOME_PRAZO, PRAZOS, dataDoPrazo, formatarDataCurta, montarChecklist } from '../../lib/festa/checklist'
-import type { Respostas } from '../../lib/festa/tipos'
-import { Faisca } from '../Faisca'
+import { NOME_PRAZO, PRAZOS, dataDoPrazo, formatarDataCurta, montarChecklist } from '../../../dominio/checklist'
+import type { Respostas } from '../../../dominio/tipos'
+import { Faisca } from '../../../componentes/Faisca'
 
 interface Props {
   respostas: Respostas

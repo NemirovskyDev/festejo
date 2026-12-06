@@ -7,9 +7,9 @@
  * Tenta de novo a cada 30 s, por até ~30 minutos, até algum servidor responder.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
-import { buscarFornecedores, type CategoriaFornecedor } from '../src/lib/osm.ts'
+import { buscarFornecedores, type CategoriaFornecedor } from '../src/servicos/osm.ts'
 
-// Precisam bater com EXEMPLO em src/paginas/Plano.tsx e com CATEGORIAS_POR_TIPO.churrasco.
+// Precisam bater com EXEMPLO em src/paginas/plano/Plano.tsx e com CATEGORIAS_POR_TIPO.churrasco.
 const CENTRO = { lat: -22.9519, lon: -43.184 }
 const CATEGORIAS: CategoriaFornecedor[] = ['acougues', 'bebidas', 'mercados', 'festa']
 const RAIO = 3000

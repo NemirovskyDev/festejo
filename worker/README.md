@@ -2,7 +2,7 @@
 
 Gera de 3 a 5 ideias de decoração para cada plano usando o **PiAgent** (`@earendil-works/pi-coding-agent`), no mesmo padrão do worker do Tô saindo. Roda fora da Vercel, numa máquina do time.
 
-Se o worker estiver desligado, lento ou com erro, o site usa as ideias prontas de `src/lib/festa/decoracao.ts`. Quem usa o site nunca vê erro por causa da IA.
+Se o worker estiver desligado, lento ou com erro, o site usa as ideias prontas de `src/dominio/decoracao.ts`. Quem usa o site nunca vê erro por causa da IA.
 
 ## Como funciona
 

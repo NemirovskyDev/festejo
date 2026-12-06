@@ -1,6 +1,6 @@
-import { IDEIAS_RESERVA, IdeiasSchema, type Ideia } from './festa/decoracao'
-import { DECORACAO } from './festa/insumos'
-import { totalConvidados, type Respostas } from './festa/tipos'
+import { IDEIAS_RESERVA, IdeiasSchema, type Ideia } from '../dominio/decoracao'
+import { DECORACAO } from '../dominio/insumos'
+import { totalConvidados, type Respostas } from '../dominio/tipos'
 
 /**
  * Cliente do worker do PiAgent (pasta worker/). O worker roda numa máquina do time, fora da Vercel.

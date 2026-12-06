@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { IdeiaSchema } from './festa/decoracao'
-import { CoordenadasSchema, RespostasSchema, type Coordenadas, type Respostas } from './festa/tipos'
+import { IdeiaSchema } from '../dominio/decoracao'
+import { CoordenadasSchema, RespostasSchema, type Coordenadas, type Respostas } from '../dominio/tipos'
 
 /**
  * Planos salvos no navegador (localStorage). Nada vai para servidor nosso.

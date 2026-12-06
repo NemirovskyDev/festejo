@@ -1,9 +1,9 @@
 import { useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { calcularPlano, formatarReais } from '../lib/festa/calculo'
-import { ALCOOL_PADRAO, MAX_CONVIDADOS, NOME_TIPO, TIPOS_FESTA, type TipoFesta } from '../lib/festa/constantes'
-import type { Respostas } from '../lib/festa/tipos'
-import { ContaNumero } from './ContaNumero'
+import { calcularPlano, formatarReais } from '../../dominio/calculo'
+import { ALCOOL_PADRAO, MAX_CONVIDADOS, NOME_TIPO, TIPOS_FESTA, type TipoFesta } from '../../dominio/constantes'
+import type { Respostas } from '../../dominio/tipos'
+import { ContaNumero } from '../../componentes/ContaNumero'
 import './PreviaAoVivo.css'
 
 /** Itens que a prévia mostra para cada tipo de festa (os mais reconhecíveis). */

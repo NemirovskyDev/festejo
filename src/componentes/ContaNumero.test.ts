@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { suavizar } from '../lib/suavizar'
+import { suavizar } from '../utilitarios/suavizar'
 
 describe('suavizar (power3.out)', () => {
   it('começa em 0 e termina em 1', () => {

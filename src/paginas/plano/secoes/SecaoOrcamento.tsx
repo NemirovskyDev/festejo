@@ -1,5 +1,5 @@
-import { NOME_CATEGORIA, formatarReais, type Categoria, type Orcamento } from '../../lib/festa/calculo'
-import { Icone } from '../Icone'
+import { NOME_CATEGORIA, formatarReais, type Categoria, type Orcamento } from '../../../dominio/calculo'
+import { Icone } from '../../../componentes/Icone'
 
 const ORDEM: Categoria[] = ['comida', 'bebida', 'local', 'decoracao', 'extras']
 

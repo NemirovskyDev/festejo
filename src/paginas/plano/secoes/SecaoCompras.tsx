@@ -1,5 +1,5 @@
-import { formatarReais, type Calculo, type ItemCompra } from '../../lib/festa/calculo'
-import type { Grupo } from '../../lib/festa/insumos'
+import { formatarReais, type Calculo, type ItemCompra } from '../../../dominio/calculo'
+import type { Grupo } from '../../../dominio/insumos'
 
 const NOME_GRUPO: Record<Grupo, string> = {
   comida: 'Comida',

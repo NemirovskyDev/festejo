@@ -5,16 +5,16 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource/figtree/latin-400.css'
 import '@fontsource/figtree/latin-600.css'
 import './styles/global.css'
-import { Layout } from './componentes/Layout'
-import { ErroDeRota } from './paginas/ErroDeRota'
+import { Layout } from './layout/Layout'
+import { ErroDeRota } from './paginas/erros/ErroDeRota'
 
 // Todas as páginas carregam sob demanda: o pacote principal fica só com React, rotas e o Layout,
 // e cada página baixa o que usa (GSAP no início, zod no passo a passo e no plano, Leaflet só no mapa).
-const Inicio = lazy(() => import('./paginas/Inicio').then((m) => ({ default: m.Inicio })))
-const Planejar = lazy(() => import('./paginas/Planejar'))
-const Plano = lazy(() => import('./paginas/Plano'))
-const MeusPlanos = lazy(() => import('./paginas/MeusPlanos'))
-const NaoEncontrada = lazy(() => import('./paginas/NaoEncontrada'))
+const Inicio = lazy(() => import('./paginas/inicio/Inicio').then((m) => ({ default: m.Inicio })))
+const Planejar = lazy(() => import('./paginas/planejar/Planejar'))
+const Plano = lazy(() => import('./paginas/plano/Plano'))
+const MeusPlanos = lazy(() => import('./paginas/meus-planos/MeusPlanos'))
+const NaoEncontrada = lazy(() => import('./paginas/erros/NaoEncontrada'))
 
 // Altura de uma tela: sem isso o rodapé sobe enquanto a página baixa e "pula" quando ela chega (CLS).
 const carregando = (

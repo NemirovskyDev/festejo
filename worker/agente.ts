@@ -9,7 +9,7 @@ import {
   type ToolDefinition,
 } from '@earendil-works/pi-coding-agent'
 import { Type } from 'typebox'
-import { IdeiasSchema, type Ideia } from '../src/lib/festa/decoracao.ts'
+import { IdeiasSchema, type Ideia } from '../src/dominio/decoracao.ts'
 import { descreverPedido, type Pedido } from './pedido.ts'
 
 /**

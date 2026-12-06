@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { fornecedoresDoExemplo } from '../../lib/exemplo'
-import type { Coordenadas, Respostas } from '../../lib/festa/tipos'
+import { fornecedoresDoExemplo } from '../../../servicos/exemplo'
+import type { Coordenadas, Respostas } from '../../../dominio/tipos'
 import {
   CATEGORIAS_POR_TIPO,
   ErroMapa,
@@ -11,8 +11,8 @@ import {
   linkNoMapa,
   type CategoriaFornecedor,
   type Fornecedor,
-} from '../../lib/osm'
-import { Icone } from '../Icone'
+} from '../../../servicos/osm'
+import { Icone } from '../../../componentes/Icone'
 
 const MapaFornecedores = lazy(() => import('./MapaFornecedores'))
 
