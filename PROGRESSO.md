@@ -42,7 +42,8 @@ Arquivo de continuidade. Se uma sessão nova assumir, leia isto, depois `PRODUCT
   - `DESIGN.md` e `.impeccable/design.json` foram escritos.
   - Ideias do revisor ainda não feitas: as pílulas de "Escolha a sua" alimentarem a prévia, um botão dourado a menos no primeiro viewport, `::selection` com a cor da marca e o cartão órfão na grade de decoração.
 - [x] Repositório privado criado em 2026-12-06: https://github.com/NemirovskyDev/festejo (branch `main`, 7 commits).
-- [ ] Publicar na Vercel. Bloqueado: a conta da Vercel ainda não tem a "Login Connection" do GitHub (erro 400 ao ligar o repositório). Depois de conectar, rodar a ligação do projeto `festejo` (time `bernardoborges15-7431`). Não definir `VITE_AGENTE_URL` na Vercel.
+- [x] Publicado na Vercel em 2026-12-06: https://festejo-henna.vercel.app (projeto `festejo`, time `bernardoborges15-7431`, ligado ao GitHub: cada push na `main` publica sozinho). Conferido no ar: 6 telas sem erro de console nem bloqueio da CSP, cabeçalhos de segurança e cache dos assets corretos. `VITE_AGENTE_URL` não está definida, então o site usa as ideias prontas.
+- [ ] Antes de apresentar: o plano de exemplo no ar ficou em "Buscando fornecedores perto…" porque o Overpass segue instável. Rodar `node scripts/capturar-exemplo.ts` quando ele voltar (aí o exemplo usa a cópia fixa e não depende dele) e fazer push.
 - [ ] `ecc-santa-method` antes de publicar.
 - [ ] Testar num celular de verdade (o navegador embutido só emula): teclado virtual real, `navigator.share`, "Salvar em PDF" (impressão) e o mapa com dados reais do Overpass. Em 2026-12-06 o Overpass seguia instável (principal sem resposta no navegador; espelhos com o banco fora do ar), então o mapa foi conferido com dados simulados.
 - [ ] Vídeo promocional de 1min30, sem som (depois do site).
