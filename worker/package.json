@@ -1,0 +1,20 @@
+{
+  "name": "festejo-worker",
+  "private": true,
+  "type": "module",
+  "description": "Gera ideias de decoração com o PiAgent para o Festejo. Roda fora da Vercel, numa máquina do time.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.ts",
+    "test": "node --test \"*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "verificar": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "typebox": "1.4.8",
+    "zod": "^4.6.7"
+  }
+}
