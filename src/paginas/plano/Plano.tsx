@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ContaNumero } from '../../componentes/ContaNumero'
 import { Icone } from '../../componentes/Icone'
@@ -15,6 +15,9 @@ import { montarChecklist } from '../../dominio/checklist'
 import { formatarDataFesta, tituloDoPlano, type Coordenadas } from '../../dominio/tipos'
 import { useTitulo } from '../../utilitarios/useTitulo'
 import './Plano.css'
+
+/** Passa o tamanho do texto ao CSS, que encolhe o número só quando ele não cabe no cartão (festas enormes). */
+const larguraDoNumero = (texto: string) => ({ '--caracteres': texto.length }) as CSSProperties
 
 type Origem = 'salvo' | 'exemplo' | 'compartilhado'
 
@@ -218,13 +221,15 @@ function Painel({ origem, inicial }: { origem: Origem; inicial: PlanoSalvo }) {
         <dl className="resumo">
           <div className="resumo__item resumo__item--destaque">
             <dt>{r.orcamento !== undefined ? 'Custo estimado' : 'Orçamento estimado'}</dt>
-            <dd className="numero">
+            <dd className="numero" style={larguraDoNumero(formatarReais(calculo.orcamento.total))}>
               <ContaNumero valor={calculo.orcamento.total} formatar={formatarReais} />
             </dd>
           </div>
           <div className="resumo__item">
             <dt>Convidados</dt>
-            <dd className="numero">{calculo.convidados.toLocaleString('pt-BR')}</dd>
+            <dd className="numero" style={larguraDoNumero(calculo.convidados.toLocaleString('pt-BR'))}>
+              {calculo.convidados.toLocaleString('pt-BR')}
+            </dd>
           </div>
           <div className="resumo__item">
             <dt>Itens no checklist</dt>

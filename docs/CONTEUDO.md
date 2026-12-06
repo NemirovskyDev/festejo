@@ -78,7 +78,7 @@ Barra de progresso no topo: **Tipo · Convidados · Local · Orçamento**, com "
 - **Pergunta:** Quantas pessoas vêm?
 - **Campos:** Adultos (número) · Crianças até 12 anos (número) · Duração (3 h, 4 h, 5 h ou 6 h ou mais)
 - **Ajuda:** Crianças comem menos, e isso muda o cálculo.
-- **Erros:** "Informe pelo menos 1 convidado." / "Use um número entre 1 e 1.000."
+- **Erros:** "Informe pelo menos 1 convidado." / "Use um número entre 1 e 9.999.999." (não há limite de convidados; esse é só o tamanho do campo)
 
 ### Passo 3: Local
 - **Pergunta:** Onde vai ser?

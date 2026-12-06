@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { arredondarParaCima, calcularPlano } from './calculo'
 import { montarChecklist, dataDoPrazo } from './checklist'
 import { IDEIAS_RESERVA, IdeiasSchema } from './decoracao'
+import { MAX_CONVIDADOS } from './constantes'
 import { CARDAPIOS } from './insumos'
 import { RespostasSchema, TIPOS_FESTA, doTipo, formatarDataFesta, tituloDoPlano, type Respostas } from './tipos'
 
@@ -122,8 +123,20 @@ describe('RespostasSchema', () => {
 
   it('recusa endereço com caracteres de controle e números fora do limite', () => {
     expect(RespostasSchema.safeParse({ ...base, local: { modo: 'tenho', endereco: 'Rua\u0000X' } }).success).toBe(false)
-    expect(RespostasSchema.safeParse({ ...base, adultos: 5000 }).success).toBe(false)
+    expect(RespostasSchema.safeParse({ ...base, adultos: 10_000_000 }).success).toBe(false)
+    expect(RespostasSchema.safeParse({ ...base, adultos: MAX_CONVIDADOS, criancas: 1 }).success).toBe(false)
     expect(RespostasSchema.safeParse({ ...base, orcamento: -10 }).success).toBe(false)
+  })
+
+  it('não limita o número de convidados além do tamanho do campo', () => {
+    expect(RespostasSchema.safeParse({ ...base, adultos: 5000 }).success).toBe(true)
+    expect(RespostasSchema.safeParse({ ...base, adultos: MAX_CONVIDADOS }).success).toBe(true)
+  })
+
+  it('calcula festas enormes sem estourar os números', () => {
+    const plano = calcularPlano({ ...base, adultos: MAX_CONVIDADOS - 1, criancas: 1 })
+    expect(Number.isSafeInteger(plano.orcamento.total)).toBe(true)
+    for (const i of plano.itens) expect(Number.isFinite(i.quantidade) && Number.isFinite(i.custo)).toBe(true)
   })
 })
 

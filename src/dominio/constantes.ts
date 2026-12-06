@@ -65,7 +65,11 @@ export const NOME_ESPACO: Record<Espaco, string> = {
   casa: 'Em casa',
 }
 
-export const MAX_CONVIDADOS = 1000
+/**
+ * Sem limite de negócio para convidados (decisão de 2026-12-06): o teto é só técnico e igual ao maior número
+ * que cabe nos campos de 7 dígitos. Ele continua validado porque um link compartilhado pode ser adulterado.
+ */
+export const MAX_CONVIDADOS = 9_999_999
 export const MAX_ORCAMENTO = 10_000_000
 
 export const totalConvidados = (r: { adultos: number; criancas: number }) => r.adultos + r.criancas

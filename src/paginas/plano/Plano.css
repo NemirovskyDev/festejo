@@ -79,6 +79,7 @@
 }
 
 .resumo__item {
+  container-type: inline-size;
   display: grid;
   gap: var(--esp-1);
   padding: var(--esp-4) var(--esp-5);
@@ -97,7 +98,8 @@
   margin: 0;
   font-family: var(--fonte-titulo);
   font-weight: 800;
-  font-size: var(--t-xl);
+  /* Encolhe só quando o número não cabe (0,62 em = largura média de um algarismo na Bricolage em 800). */
+  font-size: min(var(--t-xl), calc(100cqi / (var(--caracteres, 1) * 0.62)));
   color: var(--marinho);
   line-height: 1.1;
 }
