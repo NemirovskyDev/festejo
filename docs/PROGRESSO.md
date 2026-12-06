@@ -1,6 +1,6 @@
 # Festejo: progresso da construção
 
-Arquivo de continuidade. Se uma sessão nova assumir, leia isto, depois `PRODUCT.md`, `docs/CONTEUDO.md` e `.impeccable/surfaces/src-pages-inicio-tsx.md` (contrato de direção).
+Arquivo de continuidade (fica em `docs/`). Se uma sessão nova assumir, leia isto, depois `PRODUCT.md`, `docs/CONTEUDO.md` e `.impeccable/surfaces/src-pages-inicio-tsx.md` (contrato de direção).
 
 ## Decisões fechadas
 - Nome Festejo. React + Vite + TypeScript 7, oxlint, Vitest. Deploy futuro na Vercel (só com OK do Bernardo).
@@ -42,6 +42,7 @@ Arquivo de continuidade. Se uma sessão nova assumir, leia isto, depois `PRODUCT
   - `DESIGN.md` e `.impeccable/design.json` foram escritos.
   - Ideias do revisor ainda não feitas: as pílulas de "Escolha a sua" alimentarem a prévia, um botão dourado a menos no primeiro viewport, `::selection` com a cor da marca e o cartão órfão na grade de decoração.
 - [x] Repositório privado criado em 2026-12-06: https://github.com/NemirovskyDev/festejo (branch `main`, 7 commits).
+- [x] Repaginada do repositório (2026-12-06): `src/` reorganizado por responsabilidade (`paginas/<página>/`, `componentes/`, `dominio/`, `servicos/`, `utilitarios/`, `layout/`, `styles/`), `CONTEUDO.md` e `PROGRESSO.md` em `docs/` (`PRODUCT.md` e `DESIGN.md` ficam na raiz: a ferramenta de design lê de lá), `.gitattributes` e `.editorconfig` (LF), CI no GitHub Actions (site e worker), modelos de issue e PR, README novo com selos e diagrama, descrição e tópicos no GitHub. Lint, 40 testes, build e 15 testes do worker passam; site no ar conferido depois.
 - [x] Publicado na Vercel em 2026-12-06: https://festejo-henna.vercel.app (projeto `festejo`, time `bernardoborges15-7431`, ligado ao GitHub: cada push na `main` publica sozinho). Conferido no ar: 6 telas sem erro de console nem bloqueio da CSP, cabeçalhos de segurança e cache dos assets corretos. `VITE_AGENTE_URL` não está definida, então o site usa as ideias prontas.
 - [ ] Antes de apresentar: o plano de exemplo no ar ficou em "Buscando fornecedores perto…" porque o Overpass segue instável. Rodar `node scripts/capturar-exemplo.ts` quando ele voltar (aí o exemplo usa a cópia fixa e não depende dele) e fazer push.
 - [ ] `ecc-santa-method` antes de publicar.
