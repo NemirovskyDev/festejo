@@ -4,10 +4,21 @@
  * do Overpass, que fica sobrecarregado em alguns horários.
  *
  * Uso: node scripts/capturar-exemplo.ts   (Node 24+, que roda TypeScript direto)
- * Tenta de novo a cada 30 s, por até ~30 minutos, até algum servidor responder.
+ * Usa a mesma busca do site: cache → Overpass (3 espelhos) → Nominatim como reserva. Tenta de novo
+ * a cada 30 s, por até ~30 minutos. Termina com código 1 se nenhuma tentativa gravar o arquivo.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
-import { buscarFornecedores, type CategoriaFornecedor } from '../src/servicos/osm.ts'
+import type { CategoriaFornecedor } from '../src/servicos/osm.ts'
+
+// O Nominatim recusa (403) clientes sem User-Agent identificável, e o fetch do Node não manda um. Navegadores mandam.
+const fetchOriginal = globalThis.fetch
+globalThis.fetch = (entrada, init) => {
+  const headers = new Headers(init?.headers)
+  if (!headers.has('User-Agent')) headers.set('User-Agent', 'festejo-capturar-exemplo/1.0 (+https://github.com/NemirovskyDev/festejo)')
+  return fetchOriginal(entrada, { ...init, headers })
+}
+// Import dinâmico: só depois do ajuste acima.
+const { buscarFornecedores } = await import('../src/servicos/osm.ts')
 
 // Precisam bater com EXEMPLO em src/paginas/plano/Plano.tsx e com CATEGORIAS_POR_TIPO.churrasco.
 const CENTRO = { lat: -22.9519, lon: -43.184 }
@@ -31,5 +42,5 @@ for (let i = 1; i <= TENTATIVAS; i++) {
     if (i < TENTATIVAS) await new Promise((r) => setTimeout(r, ESPERA_MS))
   }
 }
-console.error('Nenhum servidor do Overpass respondeu. Rode de novo mais tarde.')
+console.error('Nem o Overpass nem o Nominatim responderam. Nada foi gravado. Rode de novo mais tarde.')
 process.exit(1)

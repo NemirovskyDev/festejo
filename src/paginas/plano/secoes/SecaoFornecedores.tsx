@@ -6,12 +6,14 @@ import {
   ErroMapa,
   NOME_CATEGORIA_FORNECEDOR,
   buscarFornecedores,
+  chaveDeBusca,
   formatarDistancia,
   geocodificar,
   linkNoMapa,
   type CategoriaFornecedor,
   type Fornecedor,
 } from '../../../servicos/osm'
+import { limparCache } from '../../../servicos/cacheFornecedores'
 import { Icone } from '../../../componentes/Icone'
 
 const MapaFornecedores = lazy(() => import('./MapaFornecedores'))
@@ -103,7 +105,7 @@ export function SecaoFornecedores({ respostas, coordenadas, onCoordenadas, onCon
           return
         }
       }
-      const chave = `${centro.lat.toFixed(4)},${centro.lon.toFixed(4)},${raio},${categorias.join('+')}`
+      const chave = chaveDeBusca(centro, categorias, raio)
       try {
         const lista = cache.get(chave) ?? (await buscarFornecedores(centro, categorias, raio, controle.signal))
         if (controle.signal.aborted) return
@@ -127,6 +129,7 @@ export function SecaoFornecedores({ respostas, coordenadas, onCoordenadas, onCon
 
   const tentarDeNovo = () => {
     cache.clear()
+    limparCache()
     setTentativa((t) => t + 1)
   }
 

@@ -1,0 +1,340 @@
+{
+  "capturadoEm": "2026-12-06T05:00:36.412Z",
+  "centro": {
+    "lat": -22.9519,
+    "lon": -43.184
+  },
+  "raio": 3000,
+  "categorias": [
+    "acougues",
+    "bebidas",
+    "mercados",
+    "festa"
+  ],
+  "fornecedores": [
+    {
+      "id": "way/997295970",
+      "nome": "Mundial",
+      "categoria": "mercados",
+      "lat": -22.9503025,
+      "lon": -43.1827394,
+      "distanciaM": 220,
+      "endereco": "Rua Voluntários da Pátria, 24 · Botafogo"
+    },
+    {
+      "id": "node/847771035",
+      "nome": "Campeão",
+      "categoria": "mercados",
+      "lat": -22.9497618,
+      "lon": -43.1882282,
+      "distanciaM": 494,
+      "endereco": "Rua São Clemente · Botafogo"
+    },
+    {
+      "id": "node/12564228104",
+      "nome": "Pina rita",
+      "categoria": "bebidas",
+      "lat": -22.9562492,
+      "lon": -43.1856224,
+      "distanciaM": 511,
+      "endereco": "Rua General Polidoro · Botafogo"
+    },
+    {
+      "id": "node/3289202497",
+      "nome": "Arte dos Sucos",
+      "categoria": "bebidas",
+      "lat": -22.9461667,
+      "lon": -43.1867617,
+      "distanciaM": 697,
+      "endereco": "Rua Marechal Niemeyer, 30 · Botafogo",
+      "telefone": "+55 21 2538 0523"
+    },
+    {
+      "id": "node/9522482165",
+      "nome": "Supermarket Botafogo",
+      "categoria": "mercados",
+      "lat": -22.9457378,
+      "lon": -43.1827106,
+      "distanciaM": 698,
+      "endereco": "Praia de Botafogo · Botafogo"
+    },
+    {
+      "id": "way/193296775",
+      "nome": "Supermercado Prezunic",
+      "categoria": "mercados",
+      "lat": -22.956913,
+      "lon": -43.1890993,
+      "distanciaM": 764,
+      "endereco": "Rua São João Batista · Botafogo",
+      "site": "https://www.prezunic.com.br/"
+    },
+    {
+      "id": "way/997757810",
+      "nome": "Zona Sul",
+      "categoria": "mercados",
+      "lat": -22.9446393,
+      "lon": -43.1857992,
+      "distanciaM": 828,
+      "endereco": "Rua Bambina, 36 · Botafogo"
+    },
+    {
+      "id": "node/2322567470",
+      "nome": "Humaitá Delicatessen",
+      "categoria": "bebidas",
+      "lat": -22.9553895,
+      "lon": -43.1967169,
+      "distanciaM": 1359,
+      "endereco": "Rua Voluntários da Pátria · Humaitá"
+    },
+    {
+      "id": "node/2322567475",
+      "nome": "Candy Delicatesse",
+      "categoria": "bebidas",
+      "lat": -22.9554341,
+      "lon": -43.1968585,
+      "distanciaM": 1374,
+      "endereco": "Rua Voluntários da Pátria · Humaitá",
+      "telefone": "+55 21 2526 2526"
+    },
+    {
+      "id": "way/707950506",
+      "nome": "Hortifruti",
+      "categoria": "mercados",
+      "lat": -22.9395425,
+      "lon": -43.1787416,
+      "distanciaM": 1476,
+      "endereco": "Rua Marquês de Abrantes, 192 · Flamengo",
+      "site": "https://www.hortifruti.com.br/lojas/rj/rio-de-janeiro/flamengo/flamengo-marques-de-abrantes/"
+    },
+    {
+      "id": "node/2170331628",
+      "nome": "Águas Claras",
+      "categoria": "bebidas",
+      "lat": -22.9628147,
+      "lon": -43.1756016,
+      "distanciaM": 1487,
+      "endereco": "Avenida Prado Júnior, 281 · Copacabana"
+    },
+    {
+      "id": "node/6541126791",
+      "nome": "Raízes Mercado & Algo Mais",
+      "categoria": "mercados",
+      "lat": -22.9646499,
+      "lon": -43.1754535,
+      "distanciaM": 1666,
+      "endereco": "Avenida Nossa Senhora de Copacabana · Copacabana"
+    },
+    {
+      "id": "node/5307294128",
+      "nome": "Extra Supermercado",
+      "categoria": "mercados",
+      "lat": -22.967221,
+      "lon": -43.1883113,
+      "distanciaM": 1760,
+      "endereco": "Rua Figueiredo de Magalhães, 143 · Copacabana"
+    },
+    {
+      "id": "node/3740417897",
+      "nome": "Casas Pedro",
+      "categoria": "mercados",
+      "lat": -22.967936,
+      "lon": -43.184966,
+      "distanciaM": 1786,
+      "endereco": "Rua Barata Ribeiro, 370 · Copacabana"
+    },
+    {
+      "id": "node/529748994",
+      "nome": "Pão de Açúcar",
+      "categoria": "mercados",
+      "lat": -22.9685404,
+      "lon": -43.1834194,
+      "distanciaM": 1851,
+      "endereco": "Avenida Nossa Senhora de Copacabana · Copacabana"
+    },
+    {
+      "id": "node/939170988",
+      "nome": "Distribuidora de Bebidas Laranjeiras",
+      "categoria": "bebidas",
+      "lat": -22.9348166,
+      "lon": -43.182071,
+      "distanciaM": 1910,
+      "endereco": "Rua Ipiranga · Laranjeiras"
+    },
+    {
+      "id": "node/4416700693",
+      "nome": "Imperial",
+      "categoria": "mercados",
+      "lat": -22.9389111,
+      "lon": -43.1962339,
+      "distanciaM": 1912,
+      "endereco": "Rua Cosme Velho, 174D · Cosme Velho"
+    },
+    {
+      "id": "node/939170986",
+      "nome": "Symposium Vinhos",
+      "categoria": "bebidas",
+      "lat": -22.9344077,
+      "lon": -43.1820572,
+      "distanciaM": 1955,
+      "endereco": "Rua Ipiranga, 65 · Laranjeiras",
+      "telefone": "+55 21 2205 3122",
+      "site": "http://www.symposiumvinhos.com.br/"
+    },
+    {
+      "id": "node/708319704",
+      "nome": "Princesa",
+      "categoria": "mercados",
+      "lat": -22.9335637,
+      "lon": -43.1862952,
+      "distanciaM": 2052,
+      "endereco": "Rua das Laranjeiras, 218 · Laranjeiras"
+    },
+    {
+      "id": "node/346248565",
+      "nome": "Frigorífico Palácio",
+      "categoria": "acougues",
+      "lat": -22.9332357,
+      "lon": -43.1839975,
+      "distanciaM": 2075,
+      "endereco": "Rua das Laranjeiras, 143D · Laranjeiras"
+    },
+    {
+      "id": "way/1475367181",
+      "nome": "Prezunic Laranjeiras",
+      "categoria": "mercados",
+      "lat": -22.933194,
+      "lon": -43.1836829,
+      "distanciaM": 2080,
+      "endereco": "Rua Ipiranga · Laranjeiras"
+    },
+    {
+      "id": "node/725873019",
+      "nome": "Mestre-cervejeiro.com",
+      "categoria": "bebidas",
+      "lat": -22.9334647,
+      "lon": -43.1769566,
+      "distanciaM": 2173,
+      "endereco": "Rua Senador Vergueiro, 2A · Flamengo",
+      "telefone": "+55 21 2556-7462",
+      "site": "https://mestre-cervejeiro.com/lojas/rio-de-janeiro-flamengo/"
+    },
+    {
+      "id": "node/3266080923",
+      "nome": "Grão Integral",
+      "categoria": "mercados",
+      "lat": -22.9324943,
+      "lon": -43.1806034,
+      "distanciaM": 2186,
+      "endereco": "Rua das Laranjeiras · Laranjeiras"
+    },
+    {
+      "id": "way/1046589097",
+      "nome": "Flamar Mini Market",
+      "categoria": "mercados",
+      "lat": -22.9334508,
+      "lon": -43.176506,
+      "distanciaM": 2190,
+      "endereco": "Rua Senador Vergueiro · Flamengo"
+    },
+    {
+      "id": "node/431013520",
+      "nome": "Casa de Carnes Alentejo",
+      "categoria": "acougues",
+      "lat": -22.9317043,
+      "lon": -43.1799449,
+      "distanciaM": 2284,
+      "endereco": "Rua das Laranjeiras · Laranjeiras"
+    },
+    {
+      "id": "node/12307807784",
+      "nome": "Mercado Extra",
+      "categoria": "mercados",
+      "lat": -22.9312403,
+      "lon": -43.1784198,
+      "distanciaM": 2367,
+      "endereco": "Largo do Machado · Catete"
+    },
+    {
+      "id": "node/2614717118",
+      "nome": "Conteitaria Santa Marta",
+      "categoria": "mercados",
+      "lat": -22.9653779,
+      "lon": -43.2024913,
+      "distanciaM": 2415,
+      "endereco": "Rua Fonte da Saudade, 241 · Lagoa"
+    },
+    {
+      "id": "node/2102145148",
+      "nome": "Cris Mar",
+      "categoria": "mercados",
+      "lat": -22.9605166,
+      "lon": -43.2071347,
+      "distanciaM": 2555,
+      "endereco": "Rua Jardim Botânico · Jardim Botânico",
+      "telefone": "+55 21 2527 2727"
+    },
+    {
+      "id": "node/13485128032",
+      "nome": "Largo do Confeiteiro",
+      "categoria": "festa",
+      "lat": -22.9286846,
+      "lon": -43.1794327,
+      "distanciaM": 2623,
+      "endereco": "Rua Bento Lisboa, 120 · Catete"
+    },
+    {
+      "id": "node/431013573",
+      "nome": "Cariocão",
+      "categoria": "mercados",
+      "lat": -22.9291332,
+      "lon": -43.1768814,
+      "distanciaM": 2634,
+      "endereco": "Rua do Catete · Catete"
+    },
+    {
+      "id": "node/4151257152",
+      "nome": "Mercearia do Zé",
+      "categoria": "mercados",
+      "lat": -22.9326886,
+      "lon": -43.2009663,
+      "distanciaM": 2753,
+      "endereco": "Rua Barão de Petrópolis · Rio Comprido"
+    },
+    {
+      "id": "node/4336938505",
+      "nome": "Planeta Sonho",
+      "categoria": "bebidas",
+      "lat": -22.976303,
+      "lon": -43.1901452,
+      "distanciaM": 2785,
+      "endereco": "Avenida Nossa Senhora de Copacabana · Copacabana"
+    },
+    {
+      "id": "node/704992219",
+      "nome": "Café e Bar Caimã",
+      "categoria": "bebidas",
+      "lat": -22.9284543,
+      "lon": -43.1743759,
+      "distanciaM": 2787,
+      "endereco": "Rua Corrêa Dutra, 9B · Flamengo"
+    },
+    {
+      "id": "node/704992225",
+      "nome": "Beira Mar",
+      "categoria": "bebidas",
+      "lat": -22.9284741,
+      "lon": -43.1742364,
+      "distanciaM": 2790,
+      "endereco": "Rua Corrêa Dutra, 9A · Flamengo"
+    },
+    {
+      "id": "node/4149910362",
+      "nome": "Mercearia do Zé Ilton",
+      "categoria": "mercados",
+      "lat": -22.9315307,
+      "lon": -43.2014262,
+      "distanciaM": 2883,
+      "endereco": "Rua Barão de Petrópolis · Santa Teresa"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { config, z } from 'zod'
 import type { Coordenadas, TipoFesta } from '../dominio/tipos'
+import { gravarCache, lerCache } from './cacheFornecedores.ts'
 
 // Antes de criar qualquer schema: o zod decide na construção se compila com new Function (ver festa/tipos.ts).
 config({ jitless: true })
@@ -159,6 +160,31 @@ function siteSeguro(valor: string | undefined): string | undefined {
   }
 }
 
+/** Monta um fornecedor a partir das etiquetas do OpenStreetMap (as mesmas no Overpass e no Nominatim). */
+function montarFornecedor(
+  id: string,
+  t: Record<string, string>,
+  lat: number,
+  lon: number,
+  centro: { lat: number; lon: number },
+): Fornecedor | null {
+  const categoria = categoriaDas(t)
+  const nome = t.name?.trim().slice(0, 120)
+  if (!categoria || !nome) return null
+  const rua = [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(', ')
+  return {
+    id,
+    nome,
+    categoria,
+    lat,
+    lon,
+    distanciaM: Math.round(distanciaMetros(centro, { lat, lon })),
+    endereco: [rua, t['addr:suburb']].filter(Boolean).join(' · ').slice(0, 160) || undefined,
+    telefone: (t.phone ?? t['contact:phone'])?.slice(0, 40),
+    site: siteSeguro(t.website ?? t['contact:website']),
+  }
+}
+
 /** Converte a resposta do Overpass em fornecedores, sem duplicados, do mais perto ao mais longe. */
 export function interpretarOverpass(json: unknown, centro: { lat: number; lon: number }): Fornecedor[] {
   const dados = RespostaOverpassSchema.safeParse(json)
@@ -171,30 +197,108 @@ export function interpretarOverpass(json: unknown, centro: { lat: number; lon: n
     const lat = e.data.lat ?? e.data.center?.lat
     const lon = e.data.lon ?? e.data.center?.lon
     if (lat === undefined || lon === undefined) continue
-    const categoria = categoriaDas(e.data.tags)
-    if (!categoria) continue
-    const nome = e.data.tags.name.trim().slice(0, 120)
-    const chave = `${nome.toLowerCase()}|${categoria}`
+    const f = montarFornecedor(`${e.data.type}/${e.data.id}`, e.data.tags, lat, lon, centro)
+    if (!f) continue
+    const chave = `${f.nome.toLowerCase()}|${f.categoria}`
     if (vistos.has(chave)) continue
     vistos.add(chave)
-    const t = e.data.tags
-    const rua = [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(', ')
-    lista.push({
-      id: `${e.data.type}/${e.data.id}`,
-      nome,
-      categoria,
-      lat,
-      lon,
-      distanciaM: Math.round(distanciaMetros(centro, { lat, lon })),
-      endereco: [rua, t['addr:suburb']].filter(Boolean).join(' · ').slice(0, 160) || undefined,
-      telefone: (t.phone ?? t['contact:phone'])?.slice(0, 40),
-      site: siteSeguro(t.website ?? t['contact:website']),
-    })
+    lista.push(f)
   }
   return lista.sort((a, b) => a.distanciaM - b.distanciaM)
 }
 
-export async function buscarFornecedores(
+const NominatimLugarSchema = z.object({
+  osm_type: z.string(),
+  osm_id: z.number(),
+  lat: z.string(),
+  lon: z.string(),
+  category: z.string(),
+  type: z.string(),
+  name: z.string().optional(),
+  extratags: z.record(z.string(), z.string()).nullish(),
+  address: z.record(z.string(), z.string()).nullish(),
+})
+
+/**
+ * Converte a resposta do Nominatim (busca por etiqueta, ex.: `[shop=butcher]`) em fornecedores.
+ * O Nominatim devolve uma caixa, não um círculo: aqui descartamos o que passa do raio.
+ */
+export function interpretarNominatim(json: unknown, centro: { lat: number; lon: number }, raioM: number): Fornecedor[] {
+  if (!Array.isArray(json)) throw new ErroMapa('servico', 'O mapa devolveu uma resposta inesperada.')
+  const lista: Fornecedor[] = []
+  for (const bruto of json) {
+    const l = NominatimLugarSchema.safeParse(bruto)
+    if (!l.success) continue
+    const lat = Number(l.data.lat)
+    const lon = Number(l.data.lon)
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || distanciaMetros(centro, { lat, lon }) > raioM) continue
+    const a = l.data.address ?? {}
+    const tags: Record<string, string> = {
+      ...(l.data.extratags ?? {}),
+      [l.data.category]: l.data.type,
+      name: l.data.name ?? '',
+      'addr:street': a.road ?? '',
+      'addr:housenumber': a.house_number ?? '',
+      'addr:suburb': a.suburb ?? '',
+    }
+    const f = montarFornecedor(`${l.data.osm_type}/${l.data.osm_id}`, tags, lat, lon, centro)
+    if (f) lista.push(f)
+  }
+  return lista
+}
+
+const ESPERA_NOMINATIM_MS = 1100 // política do Nominatim: no máximo 1 requisição por segundo
+
+const esperar = (ms: number, sinal?: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    const t = setTimeout(resolve, ms)
+    sinal?.addEventListener('abort', () => { clearTimeout(t); resolve() }, { once: true })
+  })
+
+/**
+ * Reserva quando o Overpass não responde: o Nominatim também lê o OpenStreetMap e aceita busca por etiqueta.
+ * Uma requisição por etiqueta, em fila (1 por segundo), por isso é mais lenta que o Overpass.
+ */
+export async function buscarFornecedoresNominatim(
+  centro: { lat: number; lon: number },
+  categorias: CategoriaFornecedor[],
+  raioM: number,
+  sinal?: AbortSignal,
+): Promise<Fornecedor[]> {
+  const raio = Math.round(Math.min(Math.max(raioM, 200), 10_000))
+  const dLat = raio / 111_320
+  const dLon = raio / (111_320 * Math.cos((centro.lat * Math.PI) / 180))
+  const caixa = [centro.lon - dLon, centro.lat + dLat, centro.lon + dLon, centro.lat - dLat].map((n) => n.toFixed(5)).join(',')
+  const vistos = new Set<string>()
+  const lista: Fornecedor[] = []
+  let falhas = 0
+  const pares = categorias.flatMap((c) => ETIQUETAS[c])
+  for (const [i, [k, v]] of pares.entries()) {
+    if (sinal?.aborted) break
+    if (i > 0) await esperar(ESPERA_NOMINATIM_MS, sinal)
+    const params = new URLSearchParams({
+      q: `[${k}=${v}]`, format: 'jsonv2', viewbox: caixa, bounded: '1', limit: '40',
+      extratags: '1', addressdetails: '1', 'accept-language': 'pt-BR',
+    })
+    try {
+      const resposta = await buscarComLimite(`${NOMINATIM}?${params}`, { headers: { Accept: 'application/json' } }, sinal, 10_000)
+      for (const f of interpretarNominatim(await resposta.json().catch(() => null), centro, raio)) {
+        const chave = `${f.nome.toLowerCase()}|${f.categoria}`
+        if (vistos.has(chave)) continue
+        vistos.add(chave)
+        lista.push(f)
+      }
+    } catch {
+      falhas++
+    }
+  }
+  // Se todas as consultas falharam, é erro; se só algumas, entregamos o que veio (melhor que nada).
+  if (falhas === pares.length) throw new ErroMapa('rede', 'Não foi possível falar com o mapa agora.')
+  return lista.sort((a, b) => a.distanciaM - b.distanciaM)
+}
+
+/** Overpass: tenta os espelhos em sequência (429/5xx passam direto ao próximo, sem esperar). */
+async function buscarOverpass(
   centro: { lat: number; lon: number },
   categorias: CategoriaFornecedor[],
   raioM: number,
@@ -205,8 +309,8 @@ export async function buscarFornecedores(
   for (const servidor of SERVIDORES_OVERPASS) {
     if (sinal?.aborted) break
     try {
-      // 10 s por servidor: com três tentativas, a pessoa espera no máximo uns 30 s antes de ver o erro.
-      const resposta = await buscarComLimite(servidor, { method: 'POST', body: new URLSearchParams({ data: consulta }) }, sinal, 10_000)
+      // 8 s por servidor: no pior caso são ~24 s antes de passar para a reserva.
+      const resposta = await buscarComLimite(servidor, { method: 'POST', body: new URLSearchParams({ data: consulta }) }, sinal, 8_000)
       // Servidor sobrecarregado às vezes responde 200 com uma página de erro em HTML: conta como falha e tenta o próximo.
       const json: unknown = await resposta.json().catch(() => null)
       return interpretarOverpass(json, centro)
@@ -215,6 +319,31 @@ export async function buscarFornecedores(
     }
   }
   throw ultimoErro
+}
+
+/** Chave do cache: mesma região (≈11 m), mesmo raio e mesmas categorias. */
+export const chaveDeBusca = (centro: { lat: number; lon: number }, categorias: CategoriaFornecedor[], raioM: number) =>
+  `${centro.lat.toFixed(4)},${centro.lon.toFixed(4)},${raioM},${[...categorias].sort().join('+')}`
+
+/** Cache (24 h) → Overpass (3 espelhos) → Nominatim. Só falha se as três fontes falharem. */
+export async function buscarFornecedores(
+  centro: { lat: number; lon: number },
+  categorias: CategoriaFornecedor[],
+  raioM: number,
+  sinal?: AbortSignal,
+): Promise<Fornecedor[]> {
+  const chave = chaveDeBusca(centro, categorias, raioM)
+  const guardado = lerCache(chave)
+  if (guardado) return guardado
+  let lista: Fornecedor[]
+  try {
+    lista = await buscarOverpass(centro, categorias, raioM, sinal)
+  } catch (erro) {
+    if (sinal?.aborted) throw erro
+    lista = await buscarFornecedoresNominatim(centro, categorias, raioM, sinal)
+  }
+  gravarCache(chave, lista)
+  return lista
 }
 
 export const formatarDistancia = (m: number) =>

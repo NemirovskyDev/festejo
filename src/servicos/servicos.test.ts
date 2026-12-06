@@ -5,7 +5,17 @@ import { apagarPlano, criarPlano, lerPlano, lerRascunho, listarPlanos, salvarPla
 import { codificarRespostas, decodificarRespostas } from './compartilhar'
 import { IDEIAS_RESERVA } from '../dominio/decoracao'
 import type { Respostas } from '../dominio/tipos'
-import { ErroMapa, SERVIDORES_OVERPASS, buscarFornecedores, distanciaMetros, interpretarOverpass, montarConsultaOverpass } from './osm'
+import {
+  ErroMapa,
+  SERVIDORES_OVERPASS,
+  buscarFornecedores,
+  chaveDeBusca,
+  distanciaMetros,
+  interpretarNominatim,
+  interpretarOverpass,
+  montarConsultaOverpass,
+} from './osm'
+import { VALIDADE_MS, gravarCache, lerCache } from './cacheFornecedores'
 
 const respostas: Respostas = {
   tipo: 'aniversario',
@@ -57,6 +67,8 @@ describe('armazenamento', () => {
 
 describe('osm', () => {
   const centro = { lat: -22.951, lon: -43.185 }
+  beforeEach(() => localStorage.clear())
+  afterEach(() => vi.unstubAllGlobals())
 
   it('monta a consulta só com locais que têm nome, dentro do raio', () => {
     const q = montarConsultaOverpass(centro, 3000, ['acougues'])
@@ -96,7 +108,51 @@ describe('osm', () => {
     vi.unstubAllGlobals()
   })
 
-  it('avisa com ErroMapa quando todos os servidores falham', async () => {
+  const lugar = (extra: object) => ({ osm_type: 'node', osm_id: 5, lat: '-22.952', lon: '-43.185', category: 'shop', type: 'butcher', name: 'Casa de Carnes', ...extra })
+
+  it('interpreta o Nominatim: usa endereço e telefone, descarta o que passa do raio ou não tem nome', () => {
+    const json = [
+      lugar({ extratags: { phone: '+55 21 5555-0000', website: 'javascript:x' }, address: { road: 'Rua A', house_number: '10', suburb: 'Botafogo' } }),
+      lugar({ osm_id: 6, name: 'Longe', lat: '-22.99', lon: '-43.185' }),
+      lugar({ osm_id: 7, name: '' }),
+      { lixo: true },
+    ]
+    const lista = interpretarNominatim(json, centro, 3000)
+    expect(lista).toHaveLength(1)
+    expect(lista[0]).toMatchObject({ id: 'node/5', nome: 'Casa de Carnes', categoria: 'acougues', endereco: 'Rua A, 10 · Botafogo', telefone: '+55 21 5555-0000' })
+    expect(lista[0]?.site).toBeUndefined()
+    expect(() => interpretarNominatim({ erro: 1 }, centro, 3000)).toThrow(ErroMapa)
+  })
+
+  it('usa o Nominatim quando todos os espelhos do Overpass falham, e guarda no cache', async () => {
+    const falso = vi.fn(async (url: string | URL | Request) =>
+      String(url).includes('nominatim') ? new Response(JSON.stringify([lugar({})]), { status: 200 }) : new Response('Too Many Requests', { status: 429 }),
+    )
+    vi.stubGlobal('fetch', falso)
+    const lista = await buscarFornecedores(centro, ['acougues'], 3000)
+    expect(lista.map((f) => f.nome)).toEqual(['Casa de Carnes'])
+    expect(falso).toHaveBeenCalledTimes(SERVIDORES_OVERPASS.length + 1)
+    // segunda busca: vem do cache, sem rede
+    falso.mockClear()
+    expect((await buscarFornecedores(centro, ['acougues'], 3000)).map((f) => f.nome)).toEqual(['Casa de Carnes'])
+    expect(falso).not.toHaveBeenCalled()
+  })
+
+  it('cache: expira, ignora dado corrompido e não guarda lista vazia', () => {
+    const chave = chaveDeBusca(centro, ['acougues'], 3000)
+    const f = { id: 'node/1', nome: 'X', categoria: 'acougues' as const, lat: 0, lon: 0, distanciaM: 10 }
+    gravarCache(chave, [f], 1_000)
+    expect(lerCache(chave, 1_000 + VALIDADE_MS - 1)).toEqual([f])
+    expect(lerCache(chave, 1_000 + VALIDADE_MS + 1)).toBeNull()
+    gravarCache(chave, [], 2_000)
+    expect(lerCache(chave, 2_000)).toBeNull()
+    localStorage.setItem(`festejo:fornecedores:v1:${chave}`, '{quebrado')
+    expect(lerCache(chave)).toBeNull()
+    localStorage.setItem(`festejo:fornecedores:v1:${chave}`, JSON.stringify({ salvoEm: Date.now(), lista: [{ id: 1 }] }))
+    expect(lerCache(chave)).toBeNull()
+  })
+
+  it('avisa com ErroMapa quando Overpass e Nominatim falham', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('Gateway Timeout', { status: 504 })))
     await expect(buscarFornecedores(centro, ['acougues'], 3000)).rejects.toBeInstanceOf(ErroMapa)
     vi.unstubAllGlobals()

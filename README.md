@@ -120,7 +120,7 @@ Os dados vêm do OpenStreetMap:
 - **Nominatim:** transforma o endereço em coordenadas.
 - **Overpass:** busca salões, buffets, açougues, confeitarias, lojas de festa, bebidas e mercados num raio de 3 km, com opção de ampliar para 6 km.
 
-O Overpass público às vezes fica fora do ar. Por isso o site tenta três servidores em sequência e, se todos falharem, mostra um aviso com o botão "Tentar de novo". O plano de exemplo (`/plano/exemplo`) pode usar uma cópia fixa de dados reais, gerada por:
+O Overpass público às vezes fica fora do ar. Por isso a busca segue esta ordem: cache no navegador (24 h) → três servidores do Overpass → Nominatim como reserva (também lê o OpenStreetMap, mas é mais lento: uma consulta por etiqueta, 1 por segundo). Se tudo falhar, aparece um aviso com o botão "Tentar de novo". O plano de exemplo (`/plano/exemplo`) usa uma cópia fixa de dados reais do OpenStreetMap (`src/dados/fornecedores-exemplo.json`), gerada por:
 
 ```powershell
 node scripts/capturar-exemplo.ts
