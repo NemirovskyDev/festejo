@@ -48,7 +48,7 @@
     #st-titulo {
       position: absolute;
       left: 160px;
-      top: 190px;
+      top: 160px;
       font-size: 150px;
     }
     #st-titulo .palavra {
@@ -57,7 +57,7 @@
     #st-sub {
       position: absolute;
       left: 166px;
-      top: 720px;
+      top: 690px;
       width: 900px;
       font-size: 38px;
       line-height: 1.35;
@@ -67,7 +67,7 @@
     #st-acoes {
       position: absolute;
       left: 166px;
-      top: 880px;
+      top: 850px; /* 30 px acima do original: a faixa de baixo fica para a legenda */
       display: flex;
       align-items: center;
       gap: 44px;
@@ -132,20 +132,20 @@
       tl.fromTo("#st-titulo .palavra", { opacity: 0, filter: "blur(10px)" },
         { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.07, ease: "power2.out" }, 0.15);
       tl.fromTo("#st-sub", { opacity: 0, filter: "blur(8px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0.9);
-      tl.fromTo("#st-acoes", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.25);
+        { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0.7);
+      tl.fromTo("#st-acoes", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.0);
 
       // Cursor chega ao botão e clica (o clique causa a passagem no mesmo quadro).
-      tl.fromTo("#st-cursor", { x: 1980, y: 1120 }, { x: 420, y: 930, duration: 0.7, ease: "power3.out" }, 5.4);
-      tl.fromTo("#st-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 6.3);
-      tl.fromTo("#st-cta", { scale: 1 }, { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, 6.3);
-      tl.to("#st-cursor", { opacity: 0, duration: 0.15 }, 6.55);
+      tl.fromTo("#st-cursor", { x: 1980, y: 1120 }, { x: 420, y: 900, duration: 0.6, ease: "power3.out" }, 3.6);
+      tl.fromTo("#st-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 4.3);
+      tl.fromTo("#st-cta", { scale: 1 }, { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, 4.3);
+      tl.to("#st-cursor", { opacity: 0, duration: 0.15 }, 4.55);
 
       // Zoom através do botão: o botão cresce até o dourado ocupar a tela; a cena seguinte abre a partir dele.
-      tl.fromTo("#st-cta-conteudo", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, 6.6);
-      tl.fromTo("#st-cta", { scale: 1 }, { scale: 32, duration: 0.65, ease: "power3.in", immediateRender: false }, 6.62);
-      tl.fromTo("#st-camera", { scale: 1, transformOrigin: "640px 925px" },
-        { scale: 1.15, duration: 0.65, ease: "power3.in" }, 6.62);
+      tl.fromTo("#st-cta-conteudo", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, 4.6);
+      tl.fromTo("#st-cta", { scale: 1 }, { scale: 32, duration: 0.65, ease: "power3.in", immediateRender: false }, 4.62);
+      tl.fromTo("#st-camera", { scale: 1, transformOrigin: "640px 895px" },
+        { scale: 1.15, duration: 0.65, ease: "power3.in" }, 4.62);
 
       window.__timelines["site"] = tl;
     })();

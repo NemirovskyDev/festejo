@@ -1,0 +1,50 @@
+[
+  {
+    "text": "São",
+    "start": 0.01,
+    "end": 0.29,
+    "id": "w0"
+  },
+  {
+    "text": "só",
+    "start": 0.31,
+    "end": 0.38,
+    "id": "w1"
+  },
+  {
+    "text": "quatro",
+    "start": 0.54,
+    "end": 1.09,
+    "id": "w2"
+  },
+  {
+    "text": "perguntas.",
+    "start": 1.09,
+    "end": 2.18,
+    "id": "w3"
+  },
+  {
+    "text": "Que",
+    "start": 2.18,
+    "end": 2.44,
+    "id": "w4"
+  },
+  {
+    "text": "festa",
+    "start": 2.44,
+    "end": 2.73,
+    "id": "w5"
+  },
+  {
+    "text": "vai",
+    "start": 2.74,
+    "end": 2.94,
+    "id": "w6"
+  },
+  {
+    "text": "ser?",
+    "start": 2.94,
+    "end": 3.25,
+    "id": "w7"
+  }
+]

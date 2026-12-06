@@ -162,7 +162,7 @@
       tl.fromTo("#cv-celular", { y: 60, rotation: -3 }, { y: 0, rotation: 0, duration: 1.1, ease: chegada }, 0);
 
       // Respostas chegando: o balão cresce a partir da ponta, como num app de mensagens.
-      [["#cv-m2", 0.9], ["#cv-m3", 1.6], ["#cv-m4", 2.3], ["#cv-m5", 3.1]].forEach(([sel, t]) => {
+      [["#cv-m2", 0.5], ["#cv-m3", 0.95], ["#cv-m4", 1.4], ["#cv-m5", 1.9]].forEach(([sel, t]) => {
         tl.fromTo(sel, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: chegada }, t);
       });
 
@@ -170,21 +170,21 @@
       tl.fromTo(".cv-p1", { opacity: 0, filter: "blur(8px)" },
         { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power2.out" }, 0.05);
       tl.fromTo(".cv-p2", { opacity: 0, filter: "blur(8px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power2.out" }, 3.4);
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power2.out" }, 2.2);
 
       // O número que atravessa o filme: 40 rola até assentar.
       const contador = { v: 3 };
       tl.fromTo(contador, { v: 3 }, {
-        v: 40, duration: 0.9, ease: "power3.out",
+        v: 40, duration: 0.8, ease: "power3.out",
         onUpdate: () => { document.querySelector("#cv-num").textContent = Math.round(contador.v); },
-      }, 3.45);
+      }, 2.25);
 
       // A pergunta que abre a próxima cena: de cinza claro para cinza-escuro.
       tl.fromTo("#cv-agora", { opacity: 0, filter: "blur(6px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 5.3);
+        { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 3.4);
 
       // Saída: tudo varre para a esquerda num whip; as janelas da cena seguinte chegam pelo mesmo vetor.
-      tl.to("#cv-palco", { x: -1500, duration: 0.45, ease: "power3.in" }, 7.5);
+      tl.to("#cv-palco", { x: -1500, duration: 0.4, ease: "power3.in" }, 4.6);
 
       window.__timelines["convite"] = tl;
     })();

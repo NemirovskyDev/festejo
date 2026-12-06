@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Com",
+    "start": 0.09,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "o",
+    "start": 0.24,
+    "end": 0.3,
+    "id": "w1"
+  },
+  {
+    "text": "festejo,",
+    "start": 0.41,
+    "end": 1.01,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 1.01,
+    "end": 1.17,
+    "id": "w3"
+  },
+  {
+    "text": "sua",
+    "start": 1.17,
+    "end": 1.36,
+    "id": "w4"
+  },
+  {
+    "text": "festa",
+    "start": 1.36,
+    "end": 1.77,
+    "id": "w5"
+  },
+  {
+    "text": "fica",
+    "start": 1.77,
+    "end": 2.02,
+    "id": "w6"
+  },
+  {
+    "text": "planejada",
+    "start": 2.11,
+    "end": 2.88,
+    "id": "w7"
+  },
+  {
+    "text": "em",
+    "start": 2.88,
+    "end": 2.97,
+    "id": "w8"
+  },
+  {
+    "text": "poucos",
+    "start": 3.16,
+    "end": 3.55,
+    "id": "w9"
+  },
+  {
+    "text": "minutos",
+    "start": 3.55,
+    "end": 4.09,
+    "id": "w10"
+  },
+  {
+    "text": "sem",
+    "start": 4.29,
+    "end": 4.38,
+    "id": "w11"
+  },
+  {
+    "text": "cadastro.",
+    "start": 4.48,
+    "end": 5.16,
+    "id": "w12"
+  }
+]

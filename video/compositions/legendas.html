@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Faixa de largura total centralizada pelo texto (nunca translateX, que corta nas bordas). */
+    .lg-grupo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 80px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+    /* Pílula marinho do tamanho do texto: lê sobre fundo claro e sobre o marinho do plano. */
+    .lg-grupo span {
+      display: inline-block;
+      max-width: 1500px;
+      padding: 10px 30px 14px;
+      border-radius: 22px;
+      background: rgb(15 27 61 / 0.9);
+      box-shadow: 0 0 0 2px rgb(255 255 255 / 0.16);
+      color: var(--branco);
+      font-family: var(--fonte-texto);
+      font-weight: 600;
+      font-size: 48px;
+      line-height: 1.2;
+    }
+  </style>
+  <!-- Gerado por narracao/gerar_legendas.py: edite lá, não aqui. -->
+  <div id="root" data-composition-id="legendas" data-width="1920" data-height="1080">
+    <p class="lg-grupo" id="lg-1" data-layout-allow-overlap data-layout-allow-occlusion><span>Sábado tem churrasco,</span></p>
+    <p class="lg-grupo" id="lg-2" data-layout-allow-overlap data-layout-allow-occlusion><span>e 40 pessoas já confirmaram.</span></p>
+    <p class="lg-grupo" id="lg-3" data-layout-allow-overlap data-layout-allow-occlusion><span>Aí vem a dúvida:</span></p>
+    <p class="lg-grupo" id="lg-4" data-layout-allow-overlap data-layout-allow-occlusion><span>quanto comprar,</span></p>
+    <p class="lg-grupo" id="lg-5" data-layout-allow-overlap data-layout-allow-occlusion><span>onde comprar</span></p>
+    <p class="lg-grupo" id="lg-6" data-layout-allow-overlap data-layout-allow-occlusion><span>e quanto vai custar?</span></p>
+    <p class="lg-grupo" id="lg-7" data-layout-allow-overlap data-layout-allow-occlusion><span>Dez abas abertas,</span></p>
+    <p class="lg-grupo" id="lg-8" data-layout-allow-overlap data-layout-allow-occlusion><span>e a conta continua no chute.</span></p>
+    <p class="lg-grupo" id="lg-9" data-layout-allow-overlap data-layout-allow-occlusion><span>Com o Festejo,</span></p>
+    <p class="lg-grupo" id="lg-10" data-layout-allow-overlap data-layout-allow-occlusion><span>a sua festa fica planejada</span></p>
+    <p class="lg-grupo" id="lg-11" data-layout-allow-overlap data-layout-allow-occlusion><span>em poucos minutos,</span></p>
+    <p class="lg-grupo" id="lg-12" data-layout-allow-overlap data-layout-allow-occlusion><span>sem cadastro.</span></p>
+    <p class="lg-grupo" id="lg-13" data-layout-allow-overlap data-layout-allow-occlusion><span>São só quatro perguntas.</span></p>
+    <p class="lg-grupo" id="lg-14" data-layout-allow-overlap data-layout-allow-occlusion><span>Que festa vai ser?</span></p>
+    <p class="lg-grupo" id="lg-15" data-layout-allow-overlap data-layout-allow-occlusion><span>Quantas pessoas vêm?</span></p>
+    <p class="lg-grupo" id="lg-16" data-layout-allow-overlap data-layout-allow-occlusion><span>Onde vai ser?</span></p>
+    <p class="lg-grupo" id="lg-17" data-layout-allow-overlap data-layout-allow-occlusion><span>E quanto você quer gastar?</span></p>
+    <p class="lg-grupo" id="lg-18" data-layout-allow-overlap data-layout-allow-occlusion><span>E o site já mostra</span></p>
+    <p class="lg-grupo" id="lg-19" data-layout-allow-overlap data-layout-allow-occlusion><span>quanto uma festa assim costuma custar.</span></p>
+    <p class="lg-grupo" id="lg-20" data-layout-allow-overlap data-layout-allow-occlusion><span>E pronto:</span></p>
+    <p class="lg-grupo" id="lg-21" data-layout-allow-overlap data-layout-allow-occlusion><span>sai o plano completo.</span></p>
+    <p class="lg-grupo" id="lg-22" data-layout-allow-overlap data-layout-allow-occlusion><span>13 quilos e meio de carne,</span></p>
+    <p class="lg-grupo" id="lg-23" data-layout-allow-overlap data-layout-allow-occlusion><span>136 latas,</span></p>
+    <p class="lg-grupo" id="lg-24" data-layout-allow-overlap data-layout-allow-occlusion><span>o orçamento por categoria,</span></p>
+    <p class="lg-grupo" id="lg-25" data-layout-allow-overlap data-layout-allow-occlusion><span>ideias de decoração</span></p>
+    <p class="lg-grupo" id="lg-26" data-layout-allow-overlap data-layout-allow-occlusion><span>e um checklist</span></p>
+    <p class="lg-grupo" id="lg-27" data-layout-allow-overlap data-layout-allow-occlusion><span>até o dia da festa.</span></p>
+    <p class="lg-grupo" id="lg-28" data-layout-allow-overlap data-layout-allow-occlusion><span>Tudo num plano só.</span></p>
+    <p class="lg-grupo" id="lg-29" data-layout-allow-overlap data-layout-allow-occlusion><span>Festejo: já está no ar.</span></p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // [entra, sai] de cada grupo, em segundos do filme; um grupo visível por vez.
+      const TEMPOS = [[0.47, 1.9], [1.92, 4.06], [5.26, 6.56], [6.58, 7.72], [7.74, 8.7], [8.81, 10.37], [10.82, 11.7], [11.72, 13.66], [14.64, 15.54], [15.56, 17.41], [17.43, 18.81], [18.84, 19.88], [20.46, 22.61], [22.63, 23.83], [23.85, 24.99], [27.69, 28.58], [31.25, 32.58], [32.95, 33.94], [33.96, 36.62], [38.25, 39.22], [39.24, 41.32], [41.42, 43.72], [43.74, 45.29], [45.31, 46.8], [46.82, 48.1], [48.12, 48.86], [49.16, 50.4], [53.55, 54.81], [55.01, 56.96]];
+      TEMPOS.forEach(([entra, sai], i) => {
+        const g = `#lg-${i + 1}`;
+        tl.set(g, { visibility: "visible" }, entra);
+        tl.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, entra);
+        tl.to(g, { opacity: 0, duration: 0.12, ease: "power2.in" }, sai - 0.12);
+        tl.set(g, { opacity: 0, visibility: "hidden" }, sai);
+      });
+      window.__timelines["legendas"] = tl;
+    })();
+  </script>
+</template>

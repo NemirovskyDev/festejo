@@ -94,16 +94,16 @@
       // A promessa, palavra a palavra; o "só" é o único dourado da frase.
       tl.fromTo("#fn-frase .palavra", { opacity: 0, filter: "blur(10px)" },
         { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.09, ease: "power2.out" }, 0.3);
-      tl.to("#fn-frase .palavra", { opacity: 0, filter: "blur(10px)", duration: 0.2, stagger: 0.04, ease: "power2.in" }, 3.4);
+      tl.to("#fn-frase .palavra", { opacity: 0, filter: "blur(10px)", duration: 0.2, stagger: 0.04, ease: "power2.in" }, 2.0);
 
       // A marca chega com peso: o ícone gira e assenta, o nome aparece por máscara a partir dele.
-      tl.fromTo("#fn-icone", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 3.8);
+      tl.fromTo("#fn-icone", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 2.3);
       tl.fromTo("#fn-nome", { clipPath: "inset(0 100% 0 0)", x: -40 },
-        { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.6, ease: "expo.out" }, 4.25);
+        { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.6, ease: "expo.out" }, 2.7);
 
       // Chamada: o botão de verdade e o endereço, e tudo fica parado até o fim.
-      tl.fromTo("#fn-botao", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.0);
-      tl.fromTo("#fn-url", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 5.35);
+      tl.fromTo("#fn-botao", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+      tl.fromTo("#fn-url", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 3.7);
 
       window.__timelines["final"] = tl;
     })();

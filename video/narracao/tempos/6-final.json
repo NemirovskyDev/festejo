@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Tudo",
+    "start": 0.1,
+    "end": 0.34,
+    "id": "w0"
+  },
+  {
+    "text": "num",
+    "start": 0.34,
+    "end": 0.52,
+    "id": "w1"
+  },
+  {
+    "text": "plano",
+    "start": 0.61,
+    "end": 1.01,
+    "id": "w2"
+  },
+  {
+    "text": "só!",
+    "start": 1.01,
+    "end": 1.19,
+    "id": "w3"
+  },
+  {
+    "text": "Fez",
+    "start": 1.56,
+    "end": 1.88,
+    "id": "w4"
+  },
+  {
+    "text": "Tejo!",
+    "start": 1.88,
+    "end": 2.46,
+    "id": "w5"
+  },
+  {
+    "text": "Já",
+    "start": 2.56,
+    "end": 2.62,
+    "id": "w6"
+  },
+  {
+    "text": "tá",
+    "start": 2.62,
+    "end": 2.78,
+    "id": "w7"
+  },
+  {
+    "text": "no",
+    "start": 2.78,
+    "end": 2.94,
+    "id": "w8"
+  },
+  {
+    "text": "ar!",
+    "start": 2.94,
+    "end": 3.34,
+    "id": "w9"
+  }
+]

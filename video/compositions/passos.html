@@ -30,7 +30,7 @@
     #ps-cartao {
       position: absolute;
       left: 760px;
-      top: 100px;
+      top: 70px; /* 30 px acima: a faixa de baixo fica para a legenda */
       width: 1040px;
       height: 880px;
       background: var(--branco);
@@ -342,7 +342,7 @@
       position: absolute;
       inset: 0;
       background: var(--marinho);
-      clip-path: inset(892px 106px 112px 1414px round 38px);
+      clip-path: inset(862px 106px 142px 1414px round 38px);
       opacity: 0;
     }
   </style>
@@ -453,11 +453,11 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       const chegada = "expo.out";
-      const CARTAO = { x: 760, y: 100 }; // canto do cartão no quadro: converte posições do cartão em posições do cursor
+      const CARTAO = { x: 760, y: 70 }; // canto do cartão no quadro: converte posições do cartão em posições do cursor
 
       // Íris: o passo a passo abre a partir do ponto do clique (o botão dourado da cena anterior).
-      tl.fromTo("#ps-mundo", { clipPath: "circle(0px at 400px 925px)" },
-        { clipPath: "circle(2400px at 400px 925px)", duration: 0.7, ease: "power2.inOut" }, 0);
+      tl.fromTo("#ps-mundo", { clipPath: "circle(0px at 400px 895px)" },
+        { clipPath: "circle(2400px at 400px 895px)", duration: 0.7, ease: "power2.inOut" }, 0);
 
       // Cursor: anda até um ponto do cartão e clica. O clique é um aperto curto do cursor.
       let posAnterior = null;
@@ -509,63 +509,63 @@
       tl.set(["#ps-f1", "#ps-f2", "#ps-f3"], { opacity: 0 }, 0);
 
       // Passo 1: Churrasco e a data.
-      legenda("#ps-l1", 0.4, 6.4);
-      clicar(520, 348, 2.0, 0.8);
-      apertar("#ps-churrasco", 2.05);
-      selecionar("#ps-churrasco", 2.1);
-      clicar(200, 686, 3.1);
-      tl.fromTo("#ps-data-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 3.15);
-      digitar("#ps-data", 3.3, 0.7);
-      clicar(854, 820, 5.9, 0.7);
-      apertar("#ps-continuar", 5.95);
-      avancarEtapa(1, 6.1);
-      tl.fromTo("#ps-voltar", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.4);
-      trocar("#ps-p1", "#ps-p2", 6.4);
+      legenda("#ps-l1", 0.3, 3.4);
+      clicar(520, 348, 1.2, 0.6);
+      apertar("#ps-churrasco", 1.25);
+      selecionar("#ps-churrasco", 1.3);
+      clicar(200, 686, 1.9, 0.45);
+      tl.fromTo("#ps-data-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.95);
+      digitar("#ps-data", 2.05, 0.5);
+      clicar(854, 820, 3.0, 0.5);
+      apertar("#ps-continuar", 3.05);
+      avancarEtapa(1, 3.2);
+      tl.fromTo("#ps-voltar", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.4);
+      trocar("#ps-p1", "#ps-p2", 3.4);
 
       // Passo 2: 36 adultos e 4 crianças (as respostas reais do plano de exemplo).
-      legenda("#ps-l2", 6.9, 13.4);
-      clicar(240, 388, 7.9);
-      contar("#ps-adultos", 36, 8.0, 1.0);
-      clicar(992, 388, 9.6);
-      [9.65, 10.0, 10.35, 10.7].forEach((t) => apertar("#ps-mais", t));
+      legenda("#ps-l2", 3.8, 7.2);
+      clicar(240, 388, 4.4, 0.5);
+      contar("#ps-adultos", 36, 4.5, 0.8);
+      clicar(992, 388, 5.5, 0.5);
+      [5.55, 5.8, 6.05, 6.3].forEach((t) => apertar("#ps-mais", t));
       const criancas = { v: 0 };
-      tl.fromTo(criancas, { v: 0 }, { v: 4, duration: 1.15, ease: "steps(4)",
-        onUpdate: () => { document.querySelector("#ps-criancas").textContent = Math.round(criancas.v); } }, 9.65);
-      clicar(854, 820, 12.9, 0.8);
-      apertar("#ps-continuar", 12.95);
-      avancarEtapa(2, 13.1);
-      trocar("#ps-p2", "#ps-p3", 13.4);
+      tl.fromTo(criancas, { v: 0 }, { v: 4, duration: 0.85, ease: "steps(4)",
+        onUpdate: () => { document.querySelector("#ps-criancas").textContent = Math.round(criancas.v); } }, 5.55);
+      clicar(854, 820, 6.9, 0.5);
+      apertar("#ps-continuar", 6.95);
+      avancarEtapa(2, 7.0);
+      trocar("#ps-p2", "#ps-p3", 7.2);
 
       // Passo 3: já tenho o local, em Botafogo.
-      legenda("#ps-l3", 13.9, 20.4);
-      clicar(300, 364, 15.0, 0.8);
-      selecionar("#ps-tenho", 15.1);
-      clicar(330, 534, 15.9);
-      tl.fromTo("#ps-endereco-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 15.95);
-      digitar("#ps-endereco", 16.1, 1.3);
-      clicar(854, 820, 19.9, 0.8);
-      apertar("#ps-continuar", 19.95);
-      avancarEtapa(3, 20.1);
-      trocar("#ps-p3", "#ps-p4", 20.4);
-      tl.fromTo("#ps-continuar", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 20.4);
-      tl.fromTo("#ps-montar", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 20.6);
+      legenda("#ps-l3", 7.6, 10.8);
+      clicar(300, 364, 8.2, 0.55);
+      selecionar("#ps-tenho", 8.3);
+      clicar(330, 534, 8.8, 0.45);
+      tl.fromTo("#ps-endereco-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 8.85);
+      digitar("#ps-endereco", 8.95, 0.9);
+      clicar(854, 820, 10.4, 0.6);
+      apertar("#ps-continuar", 10.45);
+      avancarEtapa(3, 10.6);
+      trocar("#ps-p3", "#ps-p4", 10.8);
+      tl.fromTo("#ps-continuar", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 10.8);
+      tl.fromTo("#ps-montar", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 11.0);
 
-      // Passo 4: R$ 3.000; a estimativa e o local encontrado aparecem.
-      legenda("#ps-l4", 20.9, null);
-      clicar(250, 390, 21.9);
-      tl.fromTo("#ps-valor-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 21.95);
-      digitar("#ps-valor", 22.1, 0.45);
-      tl.fromTo("#ps-estimativa", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 22.7);
-      tl.fromTo("#ps-achado", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 23.0);
-      clicar(819, 820, 27.5, 0.8);
-      apertar("#ps-montar", 27.55);
+      // Passo 4: R$ 3.000; a estimativa aparece no "já mostra" da narradora.
+      legenda("#ps-l4", 11.2, null);
+      clicar(250, 390, 11.8, 0.55);
+      tl.fromTo("#ps-valor-foco", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 11.85);
+      digitar("#ps-valor", 11.95, 0.4);
+      tl.fromTo("#ps-estimativa", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 13.55);
+      tl.fromTo("#ps-achado", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 14.2);
+      clicar(819, 820, 16.65, 0.7);
+      apertar("#ps-montar", 16.7);
 
       // Morph: o botão vira um painel marinho que toma a tela (o cabeçalho do plano na cena seguinte).
-      tl.fromTo("#ps-morph", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 27.7);
-      tl.fromTo("#ps-morph", { clipPath: "inset(892px 106px 112px 1414px round 38px)" },
-        { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "power2.inOut", immediateRender: false }, 27.75);
-      tl.to("#ps-cursor", { opacity: 0, duration: 0.15 }, 27.75);
-      tl.to("#ps-l4 .palavra", { opacity: 0, duration: 0.2 }, 27.9);
+      tl.fromTo("#ps-morph", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 16.85);
+      tl.fromTo("#ps-morph", { clipPath: "inset(862px 106px 142px 1414px round 38px)" },
+        { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "power2.inOut", immediateRender: false }, 16.9);
+      tl.to("#ps-cursor", { opacity: 0, duration: 0.15 }, 16.9);
+      tl.to("#ps-l4 .palavra", { opacity: 0, duration: 0.2 }, 17.05);
 
       window.__timelines["passos"] = tl;
     })();

@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Sábado",
+    "start": 0.02,
+    "end": 0.48,
+    "id": "w0"
+  },
+  {
+    "text": "tem",
+    "start": 0.48,
+    "end": 0.72,
+    "id": "w1"
+  },
+  {
+    "text": "churrasco",
+    "start": 0.72,
+    "end": 1.46,
+    "id": "w2"
+  },
+  {
+    "text": "e",
+    "start": 1.47,
+    "end": 1.53,
+    "id": "w3"
+  },
+  {
+    "text": "40",
+    "start": 1.53,
+    "end": 1.96,
+    "id": "w4"
+  },
+  {
+    "text": "pessoas",
+    "start": 1.96,
+    "end": 2.47,
+    "id": "w5"
+  },
+  {
+    "text": "já",
+    "start": 2.47,
+    "end": 2.55,
+    "id": "w6"
+  },
+  {
+    "text": "confirmaram.",
+    "start": 2.62,
+    "end": 3.44,
+    "id": "w7"
+  }
+]

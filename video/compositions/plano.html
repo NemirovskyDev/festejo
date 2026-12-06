@@ -424,58 +424,58 @@
 
       // Começa no marinho que veio do botão: o cabeçalho do plano é esse mesmo marinho.
       tl.set("#pl-inundacao", { clipPath: "inset(100% 0% 0% 0%)" }, 0);
-      tl.fromTo("#pl-topo-fundo", { scaleY: 1080 / 640 }, { scaleY: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
+      tl.fromTo("#pl-topo-fundo", { scaleY: 1080 / 640 }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 0.6);
       tl.fromTo("#pl-titulo .palavra", { opacity: 0, filter: "blur(10px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.07, ease: "power2.out" }, 0.2);
-      tl.fromTo("#pl-linha", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0.9);
-      tl.fromTo(".pl-acao", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: chegada }, 1.1);
+        { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.07, ease: "power2.out" }, 0.15);
+      tl.fromTo("#pl-linha", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0.6);
+      tl.fromTo(".pl-acao", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: chegada }, 0.75);
 
       // Resumo: os cartões sobem e o custo conta até o valor real.
-      tl.fromTo(".pl-resumo", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: chegada }, 1.4);
+      tl.fromTo(".pl-resumo", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: chegada }, 0.9);
       const custo = { v: 0 };
-      tl.fromTo(custo, { v: 0 }, { v: 2727, duration: 1.1, ease: "power3.out",
-        onUpdate: () => { document.querySelector("#pl-custo").textContent = "R$ " + Math.round(custo.v).toLocaleString("pt-BR"); } }, 1.5);
+      tl.fromTo(custo, { v: 0 }, { v: 2727, duration: 1.0, ease: "power3.out",
+        onUpdate: () => { document.querySelector("#pl-custo").textContent = "R$ " + Math.round(custo.v).toLocaleString("pt-BR"); } }, 1.0);
 
       // Câmera: desce para "Comida e bebida"; as linhas entram como uma lista que se completa.
-      tl.fromTo("#pl-pagina", { y: 0 }, { y: -760, duration: 0.8, ease: camera }, 4.2);
-      tl.fromTo(".pl-s1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.4);
-      tl.fromTo(".pl-c", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 4.8);
-      tl.fromTo(".pl-b", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 5.4);
+      tl.fromTo("#pl-pagina", { y: 0 }, { y: -760, duration: 0.7, ease: camera }, 2.4);
+      tl.fromTo(".pl-s1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.55);
+      tl.fromTo(".pl-c", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 2.9);
+      tl.fromTo(".pl-b", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 3.4);
 
       // Orçamento: os valores, a faixa de folga e as barras crescendo.
-      tl.fromTo("#pl-pagina", { y: -760 }, { y: -1720, duration: 0.8, ease: camera, immediateRender: false }, 9.0);
+      tl.fromTo("#pl-pagina", { y: -760 }, { y: -1720, duration: 0.7, ease: camera, immediateRender: false }, 6.9);
       const custo2 = { v: 0 };
-      tl.fromTo(custo2, { v: 0 }, { v: 2727, duration: 1.0, ease: "power3.out", immediateRender: false,
-        onUpdate: () => { document.querySelector("#pl-custo-2").textContent = "R$ " + Math.round(custo2.v).toLocaleString("pt-BR"); } }, 9.7);
-      tl.fromTo("#pl-folga", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: chegada }, 10.6);
-      tl.fromTo(["#pl-b1", "#pl-b2", "#pl-b4", "#pl-b5"], { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.1, ease: chegada }, 10.9);
+      tl.fromTo(custo2, { v: 0 }, { v: 2727, duration: 0.7, ease: "power3.out", immediateRender: false,
+        onUpdate: () => { document.querySelector("#pl-custo-2").textContent = "R$ " + Math.round(custo2.v).toLocaleString("pt-BR"); } }, 7.35);
+      tl.fromTo("#pl-folga", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: chegada }, 7.9);
+      tl.fromTo(["#pl-b1", "#pl-b2", "#pl-b4", "#pl-b5"], { scaleX: 0 }, { scaleX: 1, duration: 0.7, stagger: 0.08, ease: chegada }, 7.5);
 
       // Decoração: as ideias entram.
-      tl.fromTo("#pl-pagina", { y: -1720 }, { y: -2620, duration: 0.8, ease: camera, immediateRender: false }, 14.0);
-      tl.fromTo(".pl-ideia", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: chegada }, 14.6);
+      tl.fromTo("#pl-pagina", { y: -1720 }, { y: -2620, duration: 0.65, ease: camera, immediateRender: false }, 8.45);
+      tl.fromTo(".pl-ideia", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: chegada }, 8.85);
 
       // Checklist: o cursor marca três tarefas; o contador e a barra acompanham.
-      tl.fromTo("#pl-pagina", { y: -2620 }, { y: -3330, duration: 0.8, ease: camera, immediateRender: false }, 17.0);
+      tl.fromTo("#pl-pagina", { y: -2620 }, { y: -3330, duration: 0.65, ease: camera, immediateRender: false }, 9.75);
       tl.set("#pl-progresso-ench", { scaleX: 0 }, 0);
-      tl.fromTo("#pl-cursor", { x: 1980, y: 1120 }, { x: 680, y: 290, duration: 0.6, ease: "power3.out" }, 17.6);
+      tl.fromTo("#pl-cursor", { x: 1980, y: 1120 }, { x: 680, y: 290, duration: 0.5, ease: "power3.out" }, 10.35);
       [1, 2, 3].forEach((n, i) => {
-        const t = 18.3 + i * 0.55;
-        if (i > 0) tl.fromTo("#pl-cursor", { y: 290 + (i - 1) * 64 }, { y: 290 + i * 64, duration: 0.3, ease: "power2.inOut", immediateRender: false }, t - 0.35);
+        const t = 10.95 + i * 0.45;
+        if (i > 0) tl.fromTo("#pl-cursor", { y: 290 + (i - 1) * 64 }, { y: 290 + i * 64, duration: 0.25, ease: "power2.inOut", immediateRender: false }, t - 0.3);
         tl.fromTo("#pl-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
         tl.fromTo(`#pl-k${n}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.4)" }, t + 0.05);
         tl.fromTo(`#pl-r${n}`, { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, t + 0.1);
         tl.fromTo("#pl-progresso-ench", { scaleX: i / 11 }, { scaleX: (i + 1) / 11, duration: 0.3, ease: "power2.out", immediateRender: false }, t + 0.1);
       });
       const feitos = { v: 0 };
-      tl.fromTo(feitos, { v: 0 }, { v: 3, duration: 1.15, ease: "steps(3)", immediateRender: false,
-        onUpdate: () => { document.querySelector("#pl-feitos").textContent = Math.round(feitos.v); } }, 18.35);
-      tl.to("#pl-cursor", { x: 2000, y: 1100, duration: 0.4, ease: "power3.in" }, 20.0);
+      tl.fromTo(feitos, { v: 0 }, { v: 3, duration: 0.95, ease: "steps(3)", immediateRender: false,
+        onUpdate: () => { document.querySelector("#pl-feitos").textContent = Math.round(feitos.v); } }, 11.0);
+      tl.to("#pl-cursor", { x: 2000, y: 1100, duration: 0.4, ease: "power3.in" }, 12.3);
 
       // Recuo: a câmera mostra o plano inteiro de uma vez.
-      tl.fromTo("#pl-pagina", { y: -3330, scale: 1 }, { y: 32, scale: 0.237, duration: 1.0, ease: camera, immediateRender: false }, 20.6);
+      tl.fromTo("#pl-pagina", { y: -3330, scale: 1 }, { y: 32, scale: 0.237, duration: 0.9, ease: camera, immediateRender: false }, 12.8);
 
       // Inundação marinho: abre a cena final.
-      tl.fromTo("#pl-inundacao", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut", immediateRender: false }, 23.3);
+      tl.fromTo("#pl-inundacao", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut", immediateRender: false }, 14.3);
 
       window.__timelines["plano"] = tl;
     })();

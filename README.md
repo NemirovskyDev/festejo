@@ -19,7 +19,7 @@
 
 [![Vídeo de pitch do Festejo: um churrasco para 40 pessoas planejado em quatro perguntas](docs/pitch/capa.png)](docs/pitch/festejo-pitch.mp4)
 
-Vídeo de 1min30, sem som, feito para rodar atrás da apresentação. Ele mostra o caminho completo com os números reais do plano de exemplo: do convite no grupo ao plano pronto, passando pelas quatro perguntas. O roteiro da fala que acompanha o vídeo está em [`docs/pitch/ROTEIRO-FALA.md`](docs/pitch/ROTEIRO-FALA.md), e o projeto do vídeo (HTML + GSAP, renderizado com [HyperFrames](https://hyperframes.heygen.com)) fica em [`video/`](video/).
+Vídeo de 1 minuto com narradora, legendas, efeitos sonoros e trilha. Ele mostra o caminho completo com os números reais do plano de exemplo: do convite no grupo ao plano pronto, passando pelas quatro perguntas. O roteiro com a narração cena a cena e as respostas para as perguntas mais comuns está em [`docs/pitch/ROTEIRO.md`](docs/pitch/ROTEIRO.md), e o projeto do vídeo (HTML + GSAP, renderizado com [HyperFrames](https://hyperframes.heygen.com)) fica em [`video/`](video/).
 
 ## O que é
 
@@ -95,8 +95,8 @@ src/
   styles/           Tokens (cores, tipografia, espaçamento) e estilos globais
 worker/             Worker de IA (Node + PiAgent), roda separado do site
 scripts/            capturar-exemplo.ts: grava uma cópia fixa dos fornecedores do plano de exemplo
-video/              Projeto do vídeo de pitch (HyperFrames): cenas em compositions/, estilos e fontes em assets/
-docs/               Textos do site e o pitch (vídeo e roteiro de fala)
+video/              Projeto do vídeo de pitch (HyperFrames): cenas em compositions/, voz, efeitos e fontes em assets/, textos da narração em narracao/
+docs/               Textos do site e o pitch (vídeo e roteiro)
 .github/            CI e modelos de issue e de pull request
 ```
 
@@ -163,7 +163,7 @@ O GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request: l
 | [`PRODUCT.md`](PRODUCT.md) | Produto, público, tom e princípios |
 | [`DESIGN.md`](DESIGN.md) | Sistema de design: cores, tipografia, componentes e regras |
 | [`docs/CONTEUDO.md`](docs/CONTEUDO.md) | Estrutura das páginas e todos os textos do site |
-| [`docs/pitch/ROTEIRO-FALA.md`](docs/pitch/ROTEIRO-FALA.md) | Fala da apresentação, sincronizada com o vídeo |
+| [`docs/pitch/ROTEIRO.md`](docs/pitch/ROTEIRO.md) | Narração do vídeo cena a cena e respostas para perguntas |
 | [`worker/README.md`](worker/README.md) | Como subir e proteger o worker de IA |
 
 ## Créditos e licenças

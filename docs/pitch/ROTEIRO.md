@@ -1,46 +1,38 @@
-# Pitch do Festejo: roteiro de fala
+# Pitch do Festejo: roteiro do vídeo
 
-Fala da Ana para acompanhar o vídeo [`festejo-pitch.mp4`](festejo-pitch.mp4) (1min30, sem som). Cada bloco começa quando a cena aparece. São cerca de 190 palavras: num ritmo calmo de apresentação, sobra um respiro no fim de cada bloco.
+Roteiro do vídeo [`festejo-pitch.mp4`](festejo-pitch.mp4): 1 minuto, com narradora, legendas, efeitos sonoros e trilha. O vídeo se sustenta sozinho, então a Ana só precisa apresentar antes e responder às perguntas depois.
 
-**Como usar:** dê o play e comece a falar junto. Se adiantar ou atrasar, use a cena como guia: o texto de cada bloco descreve o que está na tela, então dá para retomar o ritmo pelo que aparece.
+**Como usar na apresentação:** uma frase de abertura antes do play (por exemplo, "Vou mostrar em um minuto o que o Festejo faz"), o vídeo inteiro e depois as perguntas da seção abaixo.
 
 ---
 
-## 0:00 a 0:08 · O convite
-*Na tela: um grupo de mensagens; 40 pessoas confirmam o churrasco.*
+## Narração, cena a cena
 
-> Sabe quando você chama a galera pra um churrasco no sábado e, de repente, tem 40 pessoas confirmadas?
+| Tempo | Cena | Na tela | Narradora |
+|---|---|---|---|
+| 0:00 | O convite | Grupo de mensagens; 40 pessoas confirmam o churrasco | "Sábado tem churrasco, e quarenta pessoas já confirmaram." |
+| 0:05 | O problema | Abas de busca se empilham e um bloco de notas com chutes riscados | "Aí vem a dúvida: quanto comprar, onde comprar e quanto vai custar? Dez abas abertas, e a conta continua no chute." |
+| 0:14 | A virada | A página inicial do Festejo | "Com o Festejo, a sua festa fica planejada em poucos minutos, sem cadastro." |
+| 0:20 | Quatro perguntas | O passo a passo do site, respondido de verdade | "São só quatro perguntas. Que festa vai ser? Quantas pessoas vêm? Onde vai ser? E quanto você quer gastar? E o site já mostra quanto uma festa assim costuma custar." |
+| 0:38 | O plano | O painel do plano, seção por seção | "E pronto: sai o plano completo. Treze quilos e meio de carne, cento e trinta e seis latas, o orçamento por categoria, ideias de decoração e um checklist até o dia da festa." |
+| 0:53 | Fechamento | "Tudo num plano só", a marca e o endereço do site | "Tudo num plano só. Festejo: já está no ar." |
 
-## 0:08 a 0:19 · O problema
-*Na tela: abas de busca se empilhando e um bloco de notas com chutes riscados.*
-
-> Aí começa o problema. Quanto de carne comprar? Quantas latas? Onde comprar e quanto vai custar tudo isso? A gente abre dez abas, faz conta no bloco de notas e continua no chute.
-
-## 0:19 a 0:27 · A virada
-*Na tela: a página inicial do Festejo.*
-
-> Foi pra resolver isso que criamos o Festejo: a sua festa planejada em poucos minutos, sem cadastro nenhum.
-
-## 0:27 a 0:56 · Quatro perguntas
-*Na tela: o passo a passo do site, respondido de verdade.*
-
-> São só quatro perguntas. Primeiro, que festa você vai dar. Depois, quantas pessoas vêm, separando adultos e crianças, porque criança come menos e isso muda a conta. Em seguida, onde vai ser. E, por fim, quanto você quer gastar. Enquanto você responde, o site já mostra quanto uma festa assim costuma custar.
-
-## 0:56 a 1:20 · O plano
-*Na tela: o painel do plano descendo seção por seção.*
-
-> E pronto, sai o plano completo. Quanto comprar de cada coisa, já arredondado para as embalagens do mercado: treze quilos e meio de carne, cento e trinta e seis latas. O orçamento dividido por categoria, avisando se cabe no que você quer gastar. Ideias de decoração. E um checklist do que fazer em cada semana até o dia da festa.
-
-## 1:20 a 1:30 · Fechamento
-*Na tela: "Tudo num plano só", a marca e o endereço do site.*
-
-> Tudo num plano só. Esse é o Festejo, e ele já está no ar: festejo-henna.vercel.app.
+Cada pergunta da narração entra junto com o passo que ela descreve, e cada parada do plano entra na palavra que a nomeia.
 
 ---
 
 ## Se perguntarem
 
 - **De onde vêm os números?** De fórmulas fixas de consumo por pessoa, ajustadas pelo tipo de festa, pela duração e pelo número de crianças, com 10% de margem. A IA não decide quantidades nem preços: ela só sugere ideias de decoração.
+- **Tem limite de convidados?** Não. O campo aceita até 7 dígitos, e o plano é calculado para qualquer tamanho de festa.
 - **Os fornecedores são reais?** Sim. A busca usa o OpenStreetMap, um mapa aberto, e funciona em todo o Brasil.
 - **Precisa de conta?** Não. O plano fica salvo no navegador e pode ser compartilhado por link ou salvo em PDF.
 - **Os números do vídeo são inventados?** Não. São os do plano de exemplo do site (churrasco para 36 adultos e 4 crianças em Botafogo, 4 horas, orçamento de R$ 3.000), que qualquer pessoa pode abrir em festejo-henna.vercel.app/plano/exemplo.
+
+---
+
+## Créditos do áudio
+
+- **Narração:** voz sintética "Sulafat" do Gemini TTS (Google).
+- **Trilha:** "bright upbeat friendly poolside background music", do catálogo de músicas do HeyGen (via HyperFrames), 60 s a partir de 0:08 da faixa.
+- **Efeitos sonoros:** biblioteca do HyperFrames, com sons do [Pixabay](https://pixabay.com/sound-effects/) sob a Pixabay Content License (uso livre, sem atribuição obrigatória).

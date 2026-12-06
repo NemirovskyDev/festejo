@@ -294,11 +294,12 @@
       const tl = gsap.timeline({ paused: true });
       const chegada = "expo.out";
 
-      // Janelas chegando pelo mesmo vetor do whip da cena anterior (da direita), uma a cada 1,1 s.
-      const janelas = [["#cs-j1", "#cs-t1", 0, -2], ["#cs-j2", "#cs-t2", 1.1, 1.5], ["#cs-j3", "#cs-t3", 2.2, -1],
-        ["#cs-j4", "#cs-t4", 3.3, 2], ["#cs-j5", "#cs-t5", 4.4, -1.5]];
+      // Janelas chegando pelo mesmo vetor do whip da cena anterior (da direita), uma a cada 0,8 s.
+      const janelas = [["#cs-j1", "#cs-t1", 0, -2], ["#cs-j2", "#cs-t2", 0.8, 1.5], ["#cs-j3", "#cs-t3", 1.6, -1],
+        ["#cs-j4", "#cs-t4", 2.4, 2], ["#cs-j5", "#cs-t5", 3.2, -1.5]];
       janelas.forEach(([j, t, inicio, giro]) => {
-        tl.fromTo(j, { x: 1000, rotation: 0, opacity: inicio === 0 ? 1 : 0 },
+        // A primeira já está entrando no quadro do corte (nunca um quadro vazio depois do whip).
+        tl.fromTo(j, { x: inicio === 0 ? 420 : 1000, rotation: 0, opacity: inicio === 0 ? 1 : 0 },
           { x: 0, rotation: giro, opacity: 1, duration: 0.55, ease: chegada }, inicio);
         // Digitação: a máscara revela o texto em passos, como teclas.
         const letras = document.querySelector(t).textContent.length;
@@ -307,33 +308,33 @@
       });
 
       // A pergunta rola: cada linha sobe e a próxima entra por baixo.
-      tl.fromTo("#cs-q1", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut" }, 2.6);
-      tl.fromTo("#cs-q2", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 2.6);
-      tl.fromTo("#cs-q2", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut", immediateRender: false }, 4.6);
-      tl.fromTo("#cs-q3", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 4.6);
-      tl.fromTo("#cs-q1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.0);
+      tl.fromTo("#cs-q1", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut" }, 1.6);
+      tl.fromTo("#cs-q2", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 1.6);
+      tl.fromTo("#cs-q2", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut", immediateRender: false }, 3.0);
+      tl.fromTo("#cs-q3", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 3.0);
+      tl.fromTo("#cs-q1", { opacity: 0.4, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.0);
 
       // Anotações: entram e os chutes são riscados.
-      tl.fromTo("#cs-nota", { y: 80, rotation: 0, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.6, ease: chegada }, 2.8);
-      tl.fromTo("#cs-r1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 4.2);
-      tl.fromTo("#cs-r2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 5.0);
+      tl.fromTo("#cs-nota", { y: 80, rotation: 0, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.6, ease: chegada }, 3.6);
+      tl.fromTo("#cs-r1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 5.6);
+      tl.fromTo("#cs-r2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.2);
 
       // Uma aba nova chega na frente; o resto desfoca e some.
       tl.fromTo("#cs-aba", { x: 0, y: 260, scale: 0.6, opacity: 0 },
-        { x: 0, y: 220, scale: 0.6, opacity: 1, duration: 0.5, ease: chegada }, 6.6);
+        { x: 0, y: 220, scale: 0.6, opacity: 1, duration: 0.5, ease: chegada }, 6.9);
       tl.fromTo("#cs-confusao", { opacity: 1, filter: "blur(0px)" },
-        { opacity: 0.0, filter: "blur(14px)", duration: 0.4, ease: "power2.out" }, 6.7);
+        { opacity: 0.0, filter: "blur(14px)", duration: 0.4, ease: "power2.out" }, 7.0);
 
       // Cursor clica na barra de endereço e digita o site.
-      tl.fromTo("#cs-cursor", { x: 2000, y: 1100 }, { x: 760, y: 236, duration: 0.6, ease: "power3.out" }, 6.9);
-      tl.fromTo("#cs-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 7.55);
+      tl.fromTo("#cs-cursor", { x: 2000, y: 1100 }, { x: 760, y: 236, duration: 0.5, ease: "power3.out" }, 7.1);
+      tl.fromTo("#cs-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 7.6);
       tl.fromTo("#cs-url", { clipPath: "inset(0 100% 0 0)" },
-        { clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(24)" }, 7.7);
-      tl.to("#cs-cursor", { x: 2000, y: 1100, duration: 0.4, ease: "power3.in" }, 8.4);
+        { clipPath: "inset(0 0% 0 0)", duration: 0.75, ease: "steps(24)" }, 7.7);
+      tl.to("#cs-cursor", { x: 2000, y: 1100, duration: 0.35, ease: "power3.in" }, 8.3);
 
       // Enter: o site carrega e a aba cresce até virar a tela (a barra sai pelo topo).
-      tl.fromTo("#cs-site", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, 9.0);
-      tl.to("#cs-aba", { x: 0, y: -90, scale: 1, borderRadius: 0, duration: 0.75, ease: "power2.inOut" }, 9.2);
+      tl.fromTo("#cs-site", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, 8.55);
+      tl.to("#cs-aba", { x: 0, y: -90, scale: 1, borderRadius: 0, duration: 0.7, ease: "power2.inOut" }, 8.7);
 
       window.__timelines["caos"] = tl;
     })();

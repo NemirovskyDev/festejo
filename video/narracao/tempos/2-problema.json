@@ -1,0 +1,128 @@
+[
+  {
+    "text": "Aí",
+    "start": 0.01,
+    "end": 0.16,
+    "id": "w0"
+  },
+  {
+    "text": "vem",
+    "start": 0.16,
+    "end": 0.41,
+    "id": "w1"
+  },
+  {
+    "text": "a",
+    "start": 0.41,
+    "end": 0.49,
+    "id": "w2"
+  },
+  {
+    "text": "dúvida,",
+    "start": 0.49,
+    "end": 1.15,
+    "id": "w3"
+  },
+  {
+    "text": "quanto",
+    "start": 1.33,
+    "end": 1.62,
+    "id": "w4"
+  },
+  {
+    "text": "comprar,",
+    "start": 1.62,
+    "end": 2.34,
+    "id": "w5"
+  },
+  {
+    "text": "onde",
+    "start": 2.49,
+    "end": 2.76,
+    "id": "w6"
+  },
+  {
+    "text": "comprar",
+    "start": 2.76,
+    "end": 3.28,
+    "id": "w7"
+  },
+  {
+    "text": "e",
+    "start": 3.56,
+    "end": 3.59,
+    "id": "w8"
+  },
+  {
+    "text": "quanto",
+    "start": 3.59,
+    "end": 4.13,
+    "id": "w9"
+  },
+  {
+    "text": "vai",
+    "start": 4.13,
+    "end": 4.35,
+    "id": "w10"
+  },
+  {
+    "text": "custar.",
+    "start": 4.4,
+    "end": 5.56,
+    "id": "w11"
+  },
+  {
+    "text": "Dez",
+    "start": 5.57,
+    "end": 5.75,
+    "id": "w12"
+  },
+  {
+    "text": "abas",
+    "start": 5.75,
+    "end": 6.01,
+    "id": "w13"
+  },
+  {
+    "text": "abertas",
+    "start": 6.01,
+    "end": 6.47,
+    "id": "w14"
+  },
+  {
+    "text": "e",
+    "start": 6.47,
+    "end": 6.51,
+    "id": "w15"
+  },
+  {
+    "text": "a",
+    "start": 6.51,
+    "end": 6.89,
+    "id": "w16"
+  },
+  {
+    "text": "conta",
+    "start": 6.89,
+    "end": 6.94,
+    "id": "w17"
+  },
+  {
+    "text": "continua",
+    "start": 6.94,
+    "end": 7.47,
+    "id": "w18"
+  },
+  {
+    "text": "no",
+    "start": 7.48,
+    "end": 7.61,
+    "id": "w19"
+  },
+  {
+    "text": "chute.",
+    "start": 7.61,
+    "end": 8.24,
+    "id": "w20"
+  }
+]
