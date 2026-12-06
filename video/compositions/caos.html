@@ -1,0 +1,341 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--marinho-50);
+      overflow: hidden;
+      font-family: var(--fonte-texto);
+    }
+
+    /* Pergunta que rola como um contador: cada linha sobe dentro de uma máscara. */
+    #cs-mascara {
+      position: absolute;
+      left: 160px;
+      top: 150px;
+      width: 820px;
+      height: 120px;
+      overflow: hidden;
+    }
+    .cs-linha {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 96px;
+      white-space: nowrap;
+    }
+
+    /* Janelas de navegador genéricas (sem marca de buscador). */
+    .cs-janela {
+      position: absolute;
+      width: 860px;
+      background: var(--branco);
+      border-radius: 18px;
+      box-shadow: var(--sombra-3);
+      overflow: hidden;
+    }
+    .cs-barra {
+      height: 54px;
+      background: var(--cinza-200);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 22px;
+    }
+    .cs-barra i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cinza-300);
+    }
+    .cs-corpo {
+      padding: 28px 32px 32px;
+    }
+    .cs-busca {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 72px;
+      padding: 0 26px;
+      border: 2px solid var(--cinza-300);
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--preto);
+      white-space: nowrap;
+    }
+    .cs-lupa {
+      width: 30px;
+      height: 30px;
+      flex: none;
+    }
+    .cs-resultado {
+      height: 18px;
+      border-radius: 9px;
+      background: var(--marinho-100);
+      margin-top: 22px;
+    }
+    .cs-resultado.curto {
+      width: 62%;
+    }
+    #cs-j1 { left: 960px; top: 120px; }
+    #cs-j2 { left: 900px; top: 260px; }
+    #cs-j3 { left: 1010px; top: 400px; }
+    #cs-j4 { left: 930px; top: 540px; }
+    #cs-j5 { left: 980px; top: 680px; }
+
+    /* Bloco de anotações com os chutes riscados. */
+    #cs-nota {
+      position: absolute;
+      left: 160px;
+      top: 430px;
+      width: 640px;
+      padding: 36px 44px 40px;
+      background: var(--branco);
+      border-radius: 18px;
+      box-shadow: var(--sombra-2);
+    }
+    #cs-nota h3 {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 40px;
+      color: var(--marinho);
+      margin-bottom: 18px;
+    }
+    .cs-item {
+      position: relative;
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--cinza-700);
+      padding: 12px 0;
+      border-bottom: 2px solid var(--marinho-100);
+      white-space: nowrap;
+    }
+    .cs-risco {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 50%;
+      height: 4px;
+      background: #b3261e;
+      transform-origin: 0 50%;
+    }
+    .cs-alvo {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Nova aba: vira o próprio site na passagem para a cena seguinte. */
+    #cs-aba {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1170px;
+      background: var(--branco);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--sombra-3);
+      transform-origin: 50% 0%;
+    }
+    #cs-aba-barra {
+      height: 90px;
+      background: var(--cinza-200);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 36px;
+    }
+    #cs-aba-barra i {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cinza-300);
+    }
+    #cs-endereco {
+      margin-left: 24px;
+      flex: 1;
+      height: 62px;
+      border-radius: 999px;
+      background: var(--branco);
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-size: 46px;
+      font-weight: 500;
+      color: var(--preto);
+      white-space: nowrap;
+    }
+    #cs-url {
+      display: inline-block;
+    }
+    #cs-caret {
+      display: inline-block;
+      width: 4px;
+      height: 46px;
+      background: var(--marinho);
+      margin-left: 4px;
+    }
+    #cs-site {
+      position: absolute;
+      left: 0;
+      top: 90px;
+      width: 1920px;
+      height: 1080px;
+      background: var(--marinho-50);
+      opacity: 0;
+    }
+    /* Mesmo cabeçalho da cena "site" (o encaixe da passagem depende disso). */
+    .cabecalho-site {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 104px;
+      background: var(--marinho);
+      display: flex;
+      align-items: center;
+      padding: 0 160px;
+      font-family: var(--fonte-texto);
+    }
+    .cabecalho-site .logo {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--dourado);
+      letter-spacing: -0.01em;
+    }
+    .cabecalho-site nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--branco);
+    }
+    .cabecalho-site .btn {
+      font-size: 24px;
+      padding: 14px 28px;
+    }
+    #cs-cursor { z-index: 60; }
+  </style>
+  <div id="root" data-composition-id="caos" data-width="1920" data-height="1080">
+    <div id="cs-confusao">
+      <div id="cs-mascara">
+        <div class="cs-linha titulo-filme" id="cs-q1">Quanto comprar?</div>
+        <div class="cs-linha titulo-filme" id="cs-q2">Onde comprar?</div>
+        <div class="cs-linha titulo-filme" id="cs-q3">Quanto gastar?</div>
+      </div>
+
+      <div class="cs-janela" id="cs-j1">
+        <div class="cs-barra"><i></i><i></i><i></i></div>
+        <div class="cs-corpo">
+          <div class="cs-busca"><svg class="cs-lupa" viewBox="0 0 24 24" fill="none" stroke="#5D6170" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="cs-q" id="cs-t1">quanto de carne por pessoa churrasco</span></div>
+          <div class="cs-resultado"></div><div class="cs-resultado curto"></div>
+        </div>
+      </div>
+      <div class="cs-janela" id="cs-j2">
+        <div class="cs-barra"><i></i><i></i><i></i></div>
+        <div class="cs-corpo">
+          <div class="cs-busca"><svg class="cs-lupa" viewBox="0 0 24 24" fill="none" stroke="#5D6170" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="cs-q" id="cs-t2">quantas latas de cerveja para 40 pessoas</span></div>
+          <div class="cs-resultado"></div><div class="cs-resultado curto"></div>
+        </div>
+      </div>
+      <div class="cs-janela" id="cs-j3">
+        <div class="cs-barra"><i></i><i></i><i></i></div>
+        <div class="cs-corpo">
+          <div class="cs-busca"><svg class="cs-lupa" viewBox="0 0 24 24" fill="none" stroke="#5D6170" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="cs-q" id="cs-t3">açougue perto de botafogo</span></div>
+          <div class="cs-resultado"></div><div class="cs-resultado curto"></div>
+        </div>
+      </div>
+      <div class="cs-janela" id="cs-j4">
+        <div class="cs-barra"><i></i><i></i><i></i></div>
+        <div class="cs-corpo">
+          <div class="cs-busca"><svg class="cs-lupa" viewBox="0 0 24 24" fill="none" stroke="#5D6170" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="cs-q" id="cs-t4">quanto custa churrasco para 40 pessoas</span></div>
+          <div class="cs-resultado"></div><div class="cs-resultado curto"></div>
+        </div>
+      </div>
+      <div class="cs-janela" id="cs-j5">
+        <div class="cs-barra"><i></i><i></i><i></i></div>
+        <div class="cs-corpo">
+          <div class="cs-busca"><svg class="cs-lupa" viewBox="0 0 24 24" fill="none" stroke="#5D6170" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="cs-q" id="cs-t5">o que não pode faltar num churrasco</span></div>
+          <div class="cs-resultado"></div><div class="cs-resultado curto"></div>
+        </div>
+      </div>
+
+      <div id="cs-nota">
+        <h3>Anotações</h3>
+        <div class="cs-item">carne: <span class="cs-alvo">15 kg?<span class="cs-risco" id="cs-r1"></span></span> 20 kg?</div>
+        <div class="cs-item">cerveja: <span class="cs-alvo">100 latas?<span class="cs-risco" id="cs-r2"></span></span> 200?</div>
+        <div class="cs-item">gasto total: ???</div>
+      </div>
+    </div>
+
+    <div id="cs-aba">
+      <div id="cs-aba-barra">
+        <i></i><i></i><i></i>
+        <div id="cs-endereco"><span id="cs-url">festejo-henna.vercel.app</span><span id="cs-caret"></span></div>
+      </div>
+      <div id="cs-site">
+        <div class="cabecalho-site">
+          <span class="logo">Festejo</span>
+          <nav><span>Como funciona</span><span>Meus planos</span><span class="btn btn--ouro">Planejar minha festa</span></nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="cursor" id="cs-cursor">
+      <svg viewBox="0 0 32 32"><path d="M6 3v23l6.2-5.6 4 9 4.2-1.9-4-8.8H25z" fill="#0B0B0C" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const chegada = "expo.out";
+
+      // Janelas chegando pelo mesmo vetor do whip da cena anterior (da direita), uma a cada 1,1 s.
+      const janelas = [["#cs-j1", "#cs-t1", 0, -2], ["#cs-j2", "#cs-t2", 1.1, 1.5], ["#cs-j3", "#cs-t3", 2.2, -1],
+        ["#cs-j4", "#cs-t4", 3.3, 2], ["#cs-j5", "#cs-t5", 4.4, -1.5]];
+      janelas.forEach(([j, t, inicio, giro]) => {
+        tl.fromTo(j, { x: 1000, rotation: 0, opacity: inicio === 0 ? 1 : 0 },
+          { x: 0, rotation: giro, opacity: 1, duration: 0.55, ease: chegada }, inicio);
+        // Digitação: a máscara revela o texto em passos, como teclas.
+        const letras = document.querySelector(t).textContent.length;
+        tl.fromTo(t, { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: `steps(${letras})` }, inicio + 0.25);
+      });
+
+      // A pergunta rola: cada linha sobe e a próxima entra por baixo.
+      tl.fromTo("#cs-q1", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut" }, 2.6);
+      tl.fromTo("#cs-q2", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 2.6);
+      tl.fromTo("#cs-q2", { y: 0 }, { y: -130, duration: 0.25, ease: "power3.inOut", immediateRender: false }, 4.6);
+      tl.fromTo("#cs-q3", { y: 130 }, { y: 0, duration: 0.25, ease: "power3.inOut" }, 4.6);
+      tl.fromTo("#cs-q1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.0);
+
+      // Anotações: entram e os chutes são riscados.
+      tl.fromTo("#cs-nota", { y: 80, rotation: 0, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.6, ease: chegada }, 2.8);
+      tl.fromTo("#cs-r1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 4.2);
+      tl.fromTo("#cs-r2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 5.0);
+
+      // Uma aba nova chega na frente; o resto desfoca e some.
+      tl.fromTo("#cs-aba", { x: 0, y: 260, scale: 0.6, opacity: 0 },
+        { x: 0, y: 220, scale: 0.6, opacity: 1, duration: 0.5, ease: chegada }, 6.6);
+      tl.fromTo("#cs-confusao", { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0.0, filter: "blur(14px)", duration: 0.4, ease: "power2.out" }, 6.7);
+
+      // Cursor clica na barra de endereço e digita o site.
+      tl.fromTo("#cs-cursor", { x: 2000, y: 1100 }, { x: 760, y: 236, duration: 0.6, ease: "power3.out" }, 6.9);
+      tl.fromTo("#cs-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 7.55);
+      tl.fromTo("#cs-url", { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(24)" }, 7.7);
+      tl.to("#cs-cursor", { x: 2000, y: 1100, duration: 0.4, ease: "power3.in" }, 8.4);
+
+      // Enter: o site carrega e a aba cresce até virar a tela (a barra sai pelo topo).
+      tl.fromTo("#cs-site", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, 9.0);
+      tl.to("#cs-aba", { x: 0, y: -90, scale: 1, borderRadius: 0, duration: 0.75, ease: "power2.inOut" }, 9.2);
+
+      window.__timelines["caos"] = tl;
+    })();
+  </script>
+</template>

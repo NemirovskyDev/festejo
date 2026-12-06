@@ -47,5 +47,6 @@ Arquivo de continuidade (fica em `docs/`). Se uma sessão nova assumir, leia ist
 - [ ] Fazer push para publicar a cópia fixa do exemplo (aguarda OK do Bernardo).
 - [ ] `ecc-santa-method` antes de publicar.
 - [ ] Testar num celular de verdade (o navegador embutido só emula): teclado virtual real, `navigator.share`, "Salvar em PDF" (impressão) e o mapa com dados reais do Overpass. Em 2026-12-06 o Overpass seguia instável (principal sem resposta no navegador; espelhos com o banco fora do ar), então o mapa foi conferido com dados simulados.
-- [ ] Vídeo promocional de 1min30, sem som (depois do site).
+- [x] Vídeo de pitch de 1min30, sem som (2026-12-06): projeto HyperFrames em `video/` (roteiro A, "Sábado de churrasco"; detalhes em `video/SPEC.md` e `video/REVIEW.md`), MP4 em `docs/pitch/festejo-pitch.mp4`, fala sincronizada em `docs/pitch/ROTEIRO-FALA.md` e seção no README. Para editar: `cd video` e `npx hyperframes preview`; para gerar de novo: `npx hyperframes render -o ../docs/pitch/festejo-pitch.mp4 --crf 20`.
+- [ ] Vídeo: quando o Overpass voltar e a captura do exemplo funcionar, trocar o "… buscando" do cartão "Fornecedores perto" pelo número real e, se valer, incluir uma parada no mapa.
 - [x] README do projeto e `.env.example` (2026-12-06).

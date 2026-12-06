@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--marinho-50);
+      overflow: hidden;
+    }
+    #cv-texto {
+      position: absolute;
+      left: 160px;
+      top: 330px;
+      width: 960px;
+    }
+    #cv-titulo {
+      font-size: 100px;
+    }
+    #cv-titulo .palavra {
+      display: inline-block;
+    }
+    #cv-pilula {
+      display: inline-block;
+      background: var(--marinho);
+      color: var(--branco);
+      border-radius: 28px;
+      padding: 0 28px 6px;
+    }
+    #cv-agora {
+      margin-top: 48px;
+      font-family: var(--fonte-texto);
+      font-weight: 600;
+      font-size: 48px;
+      color: var(--cinza-500);
+    }
+
+    /* Celular: moldura preta, tela clara com uma conversa de grupo genérica. */
+    #cv-celular {
+      position: absolute;
+      left: 1170px;
+      top: 110px;
+      width: 440px;
+      height: 860px;
+      border-radius: 64px;
+      background: var(--preto);
+      padding: 16px;
+      box-shadow: var(--sombra-3);
+    }
+    #cv-tela {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      background: #eef1f6;
+      overflow: hidden;
+      font-family: var(--fonte-texto);
+    }
+    #cv-topo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 150px;
+      padding: 62px 24px 0;
+      background: var(--branco);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      border-bottom: 1px solid var(--cinza-200);
+    }
+    #cv-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--marinho);
+      flex: none;
+    }
+    #cv-grupo {
+      font-weight: 700;
+      font-size: 27px;
+      color: var(--preto);
+      line-height: 1.1;
+    }
+    #cv-membros {
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--cinza-500);
+    }
+    .cv-msg {
+      position: absolute;
+      max-width: 330px;
+      padding: 14px 20px;
+      border-radius: 24px;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+    .cv-msg b {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--cinza-500);
+      margin-bottom: 2px;
+    }
+    .cv-msg--eu {
+      right: 20px;
+      background: var(--marinho);
+      color: var(--branco);
+      border-bottom-right-radius: 8px;
+      transform-origin: 100% 100%;
+    }
+    .cv-msg--outro {
+      left: 20px;
+      background: var(--branco);
+      color: var(--preto);
+      border-bottom-left-radius: 8px;
+      transform-origin: 0% 100%;
+    }
+    #cv-m1 { top: 180px; }
+    #cv-m2 { top: 320px; }
+    #cv-m3 { top: 425px; }
+    #cv-m4 { top: 530px; }
+    #cv-m5 { top: 650px; }
+  </style>
+  <div id="root" data-composition-id="convite" data-width="1920" data-height="1080">
+    <div id="cv-palco">
+      <div id="cv-texto">
+        <h1 id="cv-titulo" class="titulo-filme">
+          <span class="palavra cv-p1">Sábado</span>
+          <span class="palavra cv-p1">tem</span>
+          <span class="palavra cv-p1">churrasco</span><br />
+          <span class="palavra cv-p2">para</span>
+          <span class="palavra cv-p2" id="cv-pilula"><span id="cv-num">40</span></span>
+          <span class="palavra cv-p2">pessoas</span>
+        </h1>
+        <p id="cv-agora">E agora, quanto comprar?</p>
+      </div>
+
+      <div id="cv-celular">
+        <div id="cv-tela">
+          <div id="cv-topo">
+            <div id="cv-avatar"></div>
+            <div>
+              <div id="cv-grupo">Churrasco de sábado</div>
+              <div id="cv-membros">Você, Rafa, Bia e mais 37</div>
+            </div>
+          </div>
+          <div class="cv-msg cv-msg--eu" id="cv-m1">Churrasco aqui em casa, sábado dia 16?</div>
+          <div class="cv-msg cv-msg--outro" id="cv-m2"><b>Rafa</b>Bora!!</div>
+          <div class="cv-msg cv-msg--outro" id="cv-m3"><b>Bia</b>Tô dentro, levo a Lu</div>
+          <div class="cv-msg cv-msg--outro" id="cv-m4"><b>Tio Carlos</b>Eu levo o carvão</div>
+          <div class="cv-msg cv-msg--eu" id="cv-m5">Fechou: 40 pessoas confirmadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const chegada = "expo.out";
+
+      // Quadro 0 já mostra o celular com o convite (o primeiro quadro nunca fica vazio).
+      tl.fromTo("#cv-celular", { y: 60, rotation: -3 }, { y: 0, rotation: 0, duration: 1.1, ease: chegada }, 0);
+
+      // Respostas chegando: o balão cresce a partir da ponta, como num app de mensagens.
+      [["#cv-m2", 0.9], ["#cv-m3", 1.6], ["#cv-m4", 2.3], ["#cv-m5", 3.1]].forEach(([sel, t]) => {
+        tl.fromTo(sel, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: chegada }, t);
+      });
+
+      // Título palavra a palavra, desfoque para nítido, sem deslocamento.
+      tl.fromTo(".cv-p1", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power2.out" }, 0.05);
+      tl.fromTo(".cv-p2", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power2.out" }, 3.4);
+
+      // O número que atravessa o filme: 40 rola até assentar.
+      const contador = { v: 3 };
+      tl.fromTo(contador, { v: 3 }, {
+        v: 40, duration: 0.9, ease: "power3.out",
+        onUpdate: () => { document.querySelector("#cv-num").textContent = Math.round(contador.v); },
+      }, 3.45);
+
+      // A pergunta que abre a próxima cena: de cinza claro para cinza-escuro.
+      tl.fromTo("#cv-agora", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 5.3);
+
+      // Saída: tudo varre para a esquerda num whip; as janelas da cena seguinte chegam pelo mesmo vetor.
+      tl.to("#cv-palco", { x: -1500, duration: 0.45, ease: "power3.in" }, 7.5);
+
+      window.__timelines["convite"] = tl;
+    })();
+  </script>
+</template>

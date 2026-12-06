@@ -31,3 +31,8 @@ dist-ssr
 .impeccable/decision-*.json
 coverage
 
+# Vídeo (HyperFrames): cache, capturas de revisão e renders locais
+video/.hyperframes/
+video/renders/
+video/.thumbnails/
+

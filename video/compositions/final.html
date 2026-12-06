@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--marinho);
+      overflow: hidden;
+      font-family: var(--fonte-texto);
+    }
+    #fn-frase {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 400px;
+      text-align: center;
+      font-size: 150px;
+      color: var(--branco);
+    }
+    #fn-frase .palavra {
+      display: inline-block;
+    }
+    #fn-frase .destaque {
+      color: var(--dourado);
+    }
+    /* Marca: o ícone real do site (public/favicon.svg) e o nome em Bricolage, como no cabeçalho. */
+    #fn-marca {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 44px;
+    }
+    #fn-icone {
+      width: 200px;
+      height: 200px;
+      border-radius: 44px;
+      box-shadow: 0 0 0 3px rgb(255 255 255 / 0.18);
+    }
+    #fn-nome {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 190px;
+      letter-spacing: -0.02em;
+      color: var(--branco);
+      line-height: 1;
+    }
+    #fn-chamada {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+    #fn-botao {
+      font-size: 40px;
+      padding: 26px 52px;
+    }
+    #fn-botao svg {
+      width: 40px;
+      height: 40px;
+    }
+    #fn-url {
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--marinho-100);
+      letter-spacing: 0.01em;
+    }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1920" data-height="1080">
+    <h2 id="fn-frase" class="titulo-filme">
+      <span class="palavra">Tudo</span> <span class="palavra">num</span> <span class="palavra">plano</span> <span class="palavra destaque">só</span>
+    </h2>
+
+    <div id="fn-marca">
+      <img id="fn-icone" src="assets/marca.svg" alt="" />
+      <span id="fn-nome">Festejo</span>
+    </div>
+    <div id="fn-chamada">
+      <span class="btn btn--ouro" id="fn-botao">Planejar minha festa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span id="fn-url">festejo-henna.vercel.app</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // A promessa, palavra a palavra; o "só" é o único dourado da frase.
+      tl.fromTo("#fn-frase .palavra", { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.09, ease: "power2.out" }, 0.3);
+      tl.to("#fn-frase .palavra", { opacity: 0, filter: "blur(10px)", duration: 0.2, stagger: 0.04, ease: "power2.in" }, 3.4);
+
+      // A marca chega com peso: o ícone gira e assenta, o nome aparece por máscara a partir dele.
+      tl.fromTo("#fn-icone", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 3.8);
+      tl.fromTo("#fn-nome", { clipPath: "inset(0 100% 0 0)", x: -40 },
+        { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.6, ease: "expo.out" }, 4.25);
+
+      // Chamada: o botão de verdade e o endereço, e tudo fica parado até o fim.
+      tl.fromTo("#fn-botao", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.0);
+      tl.fromTo("#fn-url", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 5.35);
+
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>

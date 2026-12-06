@@ -1,0 +1,483 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--marinho-50);
+      overflow: hidden;
+      font-family: var(--fonte-texto);
+    }
+    /* A página do plano inteira; a câmera desce por ela (textos e números do plano de exemplo no ar). */
+    #pl-pagina {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 4290px;
+      background: var(--branco);
+      transform-origin: 50% 0%;
+    }
+    #pl-topo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 640px;
+    }
+    #pl-topo-fundo {
+      position: absolute;
+      inset: 0;
+      background: var(--marinho);
+      transform-origin: 50% 0%;
+    }
+    #pl-titulo {
+      position: absolute;
+      left: 160px;
+      top: 110px;
+      font-size: 120px;
+      color: var(--branco);
+    }
+    #pl-titulo .palavra {
+      display: inline-block;
+    }
+    #pl-linha {
+      position: absolute;
+      left: 164px;
+      top: 380px;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--marinho-100);
+    }
+    #pl-acoes {
+      position: absolute;
+      left: 164px;
+      top: 450px;
+      display: flex;
+      gap: 18px;
+    }
+    .pl-acao {
+      height: 64px;
+      padding: 0 28px;
+      border: 2px solid rgb(255 255 255 / 0.5);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--branco);
+    }
+
+    /* Faixa de resumo. */
+    .pl-resumo {
+      position: absolute;
+      top: 570px;
+      width: 384px;
+      height: 156px;
+      border-radius: 20px;
+      background: var(--branco);
+      box-shadow: var(--sombra-2);
+      padding: 26px 30px;
+    }
+    .pl-resumo dt {
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--cinza-500);
+    }
+    .pl-resumo dd {
+      margin-top: 8px;
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 56px;
+      color: var(--marinho);
+    }
+    .pl-resumo.destaque {
+      background: var(--dourado);
+    }
+    .pl-resumo.destaque dt,
+    .pl-resumo.destaque dd {
+      color: var(--preto);
+    }
+
+    /* Seções: título à esquerda e conteúdo à direita, como no site. */
+    .pl-secao-titulo {
+      position: absolute;
+      left: 160px;
+      font-size: 66px;
+    }
+    .pl-secao-texto {
+      position: absolute;
+      left: 164px;
+      width: 420px;
+      font-size: 26px;
+      line-height: 1.45;
+      color: var(--cinza-700);
+    }
+    .pl-grupo {
+      position: absolute;
+      left: 660px;
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 40px;
+      color: var(--marinho);
+    }
+    .pl-tabela-cab,
+    .pl-tabela-linha {
+      position: absolute;
+      left: 660px;
+      width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 360px 200px;
+      align-items: center;
+    }
+    .pl-tabela-cab {
+      height: 50px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--cinza-500);
+      border-bottom: 2px solid var(--cinza-200);
+    }
+    .pl-tabela-linha {
+      height: 76px;
+      font-size: 29px;
+      font-weight: 500;
+      color: var(--preto);
+      border-bottom: 2px solid var(--marinho-100);
+    }
+    .pl-tabela-linha small {
+      display: block;
+      font-size: 20px;
+      color: var(--cinza-500);
+    }
+    .pl-tabela-linha .custo,
+    .pl-tabela-cab .custo {
+      text-align: right;
+    }
+
+    /* Orçamento. */
+    .pl-rotulo {
+      position: absolute;
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--cinza-500);
+    }
+    .pl-grande {
+      position: absolute;
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 84px;
+      color: var(--marinho);
+    }
+    #pl-folga {
+      position: absolute;
+      left: 660px;
+      top: 2010px;
+      width: 1100px;
+      height: 80px;
+      border-radius: 14px;
+      background: var(--sucesso-50);
+      border: 2px solid #b9dcc5;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 28px;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--sucesso);
+    }
+    .pl-barra-nome {
+      position: absolute;
+      left: 660px;
+      width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--preto);
+    }
+    .pl-barra-nome span:last-child {
+      font-weight: 500;
+    }
+    .pl-barra-nome em {
+      font-style: normal;
+      color: var(--cinza-500);
+    }
+    .pl-trilho {
+      position: absolute;
+      left: 660px;
+      width: 1100px;
+      height: 14px;
+      border-radius: 7px;
+      background: var(--marinho-100);
+    }
+    .pl-enchimento {
+      height: 100%;
+      border-radius: 7px;
+      background: var(--marinho);
+      transform-origin: 0 50%;
+    }
+
+    /* Decoração. */
+    .pl-ideia {
+      position: absolute;
+      top: 2700px;
+      width: 350px;
+      height: 420px;
+      border: 2px solid var(--cinza-200);
+      border-radius: 20px;
+      padding: 30px;
+    }
+    .pl-ideia h4 {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.1;
+      color: var(--marinho);
+    }
+    .pl-ideia p {
+      margin-top: 14px;
+      font-size: 24px;
+      line-height: 1.4;
+      color: var(--cinza-700);
+    }
+    .pl-ideia .faixa {
+      position: absolute;
+      left: 30px;
+      bottom: 30px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--preto);
+    }
+
+    /* Checklist. */
+    #pl-contador {
+      position: absolute;
+      left: 660px;
+      top: 3420px;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--preto);
+    }
+    #pl-progresso {
+      position: absolute;
+      left: 660px;
+      top: 3470px;
+      width: 560px;
+      height: 14px;
+      border-radius: 7px;
+      background: var(--marinho-100);
+    }
+    #pl-progresso-ench {
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      background: var(--marinho);
+      transform-origin: 0 50%;
+    }
+    .pl-prazo {
+      position: absolute;
+      left: 660px;
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 38px;
+      color: var(--marinho);
+    }
+    .pl-prazo span {
+      font-family: var(--fonte-texto);
+      font-weight: 500;
+      font-size: 26px;
+      color: var(--cinza-500);
+      margin-left: 14px;
+    }
+    .pl-tarefa {
+      position: absolute;
+      left: 660px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 29px;
+      font-weight: 500;
+      color: var(--preto);
+    }
+    .pl-caixa {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--cinza-300);
+      border-radius: 8px;
+    }
+    .pl-caixa-cheia {
+      position: absolute;
+      inset: -2px;
+      border-radius: 8px;
+      background: var(--marinho);
+    }
+    .pl-caixa-cheia svg {
+      position: absolute;
+      inset: 5px;
+    }
+    .pl-texto-tarefa {
+      position: relative;
+    }
+    .pl-risco {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 54%;
+      height: 3px;
+      background: var(--cinza-500);
+      transform-origin: 0 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="plano" data-width="1920" data-height="1080">
+    <div id="pl-pagina">
+      <div id="pl-topo">
+        <div id="pl-topo-fundo"></div>
+        <h1 id="pl-titulo" class="titulo-filme">
+          <span class="palavra">Seu</span> <span class="palavra">churrasco</span><br />
+          <span class="palavra">para</span> <span class="palavra">40</span> <span class="palavra">pessoas</span>
+        </h1>
+        <p id="pl-linha">Botafogo, Rio de Janeiro · 4 horas · sábado, 16/01</p>
+        <div id="pl-acoes">
+          <span class="pl-acao">Editar respostas</span>
+          <span class="pl-acao">Compartilhar link</span>
+          <span class="pl-acao">Salvar em PDF</span>
+        </div>
+      </div>
+
+      <dl class="pl-resumo destaque" style="left:160px"><dt>Custo estimado</dt><dd id="pl-custo">R$ 2.727</dd></dl>
+      <dl class="pl-resumo" style="left:570px"><dt>Convidados</dt><dd>40</dd></dl>
+      <dl class="pl-resumo" style="left:980px"><dt>Itens no checklist</dt><dd>11</dd></dl>
+      <dl class="pl-resumo" style="left:1390px" id="pl-resumo-fornecedores"><dt>Fornecedores perto</dt><dd id="pl-fornecedores">…<small style="display:block;font-family:var(--fonte-texto);font-weight:500;font-size:22px;color:var(--cinza-500);margin-top:-6px">buscando</small></dd></dl>
+
+      <!-- Comida e bebida -->
+      <h2 class="pl-s1 pl-secao-titulo titulo-filme" style="top:830px">Comida<br />e bebida</h2>
+      <p class="pl-s1 pl-secao-texto" style="top:1010px">Estimativas com margem de segurança de 10%, já arredondadas para as embalagens do mercado.</p>
+      <p class="pl-s1 pl-grupo" style="top:834px">Comida</p>
+      <div class="pl-s1 pl-tabela-cab" style="top:900px"><span>ITEM</span><span>QUANTIDADE</span><span class="custo">CUSTO ESTIMADO</span></div>
+      <div class="pl-tabela-linha pl-c" style="top:952px"><span>Carne (cortes para churrasco)</span><span>13,5 kg</span><span class="custo">R$ 743</span></div>
+      <div class="pl-tabela-linha pl-c" style="top:1028px"><span>Linguiça</span><span>3,5 kg</span><span class="custo">R$ 98</span></div>
+      <div class="pl-tabela-linha pl-c" style="top:1104px"><span>Pão de alho</span><span>85 unidades</span><span class="custo">R$ 238</span></div>
+      <div class="pl-tabela-linha pl-c" style="top:1180px"><span>Acompanhamentos</span><span>6,5 kg</span><span class="custo">R$ 117</span></div>
+      <p class="pl-s1 pl-grupo" style="top:1300px">Bebida</p>
+      <div class="pl-s1 pl-tabela-cab" style="top:1366px"><span>ITEM</span><span>QUANTIDADE</span><span class="custo">CUSTO ESTIMADO</span></div>
+      <div class="pl-tabela-linha pl-b" style="top:1418px"><span>Refrigerante</span><span>10 garrafas de 2 L</span><span class="custo">R$ 110</span></div>
+      <div class="pl-tabela-linha pl-b" style="top:1494px"><span>Água</span><span>15 garrafas de 1,5 L</span><span class="custo">R$ 56</span></div>
+      <div class="pl-tabela-linha pl-b" style="top:1570px;height:96px"><span>Cerveja</span><span>136 latas de 350 ml<small>11 fardos de 12 + 4 avulsas</small></span><span class="custo">R$ 571</span></div>
+
+      <!-- Orçamento -->
+      <h2 class="pl-secao-titulo titulo-filme" style="top:1800px">Orçamento</h2>
+      <p class="pl-secao-texto" style="top:1900px">Como o valor se divide entre as partes da festa.</p>
+      <p class="pl-rotulo" style="left:664px;top:1800px">Custo estimado</p>
+      <p class="pl-grande" style="left:660px;top:1830px" id="pl-custo-2">R$ 2.727</p>
+      <p class="pl-rotulo" style="left:1164px;top:1800px">Seu orçamento</p>
+      <p class="pl-grande" style="left:1160px;top:1830px">R$ 3.000</p>
+      <div id="pl-folga">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1E6B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+        Cabe no seu orçamento, com R$ 273 de folga.
+      </div>
+      <p class="pl-barra-nome" style="top:2140px"><span>Comida</span><span>R$ 1.196 <em>(44%)</em></span></p>
+      <div class="pl-trilho" style="top:2190px"><div class="pl-enchimento" id="pl-b1" style="width:44%"></div></div>
+      <p class="pl-barra-nome" style="top:2230px"><span>Bebida</span><span>R$ 737 <em>(27%)</em></span></p>
+      <div class="pl-trilho" style="top:2280px"><div class="pl-enchimento" id="pl-b2" style="width:27%"></div></div>
+      <p class="pl-barra-nome" style="top:2320px"><span>Local</span><span>R$ 0 <em>(0%)</em></span></p>
+      <div class="pl-trilho" style="top:2370px"></div>
+      <p class="pl-barra-nome" style="top:2410px"><span>Decoração</span><span>R$ 230 <em>(8%)</em></span></p>
+      <div class="pl-trilho" style="top:2460px"><div class="pl-enchimento" id="pl-b4" style="width:8%"></div></div>
+      <p class="pl-barra-nome" style="top:2500px"><span>Extras e imprevistos</span><span>R$ 564 <em>(21%)</em></span></p>
+      <div class="pl-trilho" style="top:2550px"><div class="pl-enchimento" id="pl-b5" style="width:21%"></div></div>
+
+      <!-- Decoração -->
+      <h2 class="pl-secao-titulo titulo-filme" style="top:2700px">Decoração</h2>
+      <p class="pl-secao-texto" style="top:2800px">Ideias que combinam com o tipo de festa, com materiais e uma faixa de custo.</p>
+      <div class="pl-ideia" style="left:660px"><h4>Varal de luzes</h4><p>Fios de luz quente atravessando a área da churrasqueira deixam o fim de tarde aconchegante.</p><span class="faixa">R$ 60 a R$ 150</span></div>
+      <div class="pl-ideia" style="left:1035px"><h4>Mesa rústica</h4><p>Toalha xadrez, potes de vidro com talheres e plantas pequenas no centro da mesa.</p><span class="faixa">R$ 80 a R$ 200</span></div>
+      <div class="pl-ideia" style="left:1410px"><h4>Plaquinhas das carnes</h4><p>Plaquinhas de madeira ou de giz indicando cada corte e o ponto da carne.</p><span class="faixa">R$ 30 a R$ 80</span></div>
+
+      <!-- Checklist -->
+      <h2 class="pl-secao-titulo titulo-filme" style="top:3410px">Checklist</h2>
+      <p class="pl-secao-texto" style="top:3510px">O que fazer e a partir de quando, contando da data da festa.</p>
+      <p id="pl-contador"><span id="pl-feitos">0</span> de 11 feitos</p>
+      <div id="pl-progresso"><div id="pl-progresso-ench"></div></div>
+      <p class="pl-prazo" style="top:3530px">1 mês antes<span>a partir de 17/12</span></p>
+      <div class="pl-tarefa" style="top:3600px"><span class="pl-caixa"><span class="pl-caixa-cheia" id="pl-k1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></span><span class="pl-texto-tarefa">Reservar a churrasqueira ou o espaço<span class="pl-risco" id="pl-r1"></span></span></div>
+      <div class="pl-tarefa" style="top:3664px"><span class="pl-caixa"><span class="pl-caixa-cheia" id="pl-k2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></span><span class="pl-texto-tarefa">Fechar a lista de convidados<span class="pl-risco" id="pl-r2"></span></span></div>
+      <div class="pl-tarefa" style="top:3728px"><span class="pl-caixa"><span class="pl-caixa-cheia" id="pl-k3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></span><span class="pl-texto-tarefa">Enviar os convites<span class="pl-risco" id="pl-r3"></span></span></div>
+      <p class="pl-prazo" style="top:3810px">2 semanas antes<span>a partir de 02/01</span></p>
+      <div class="pl-tarefa" style="top:3880px"><span class="pl-caixa"></span>Combinar quem vai assar a carne</div>
+      <p class="pl-prazo" style="top:3960px">1 semana antes<span>a partir de 09/01</span></p>
+      <div class="pl-tarefa" style="top:4030px"><span class="pl-caixa"></span>Encomendar a carne no açougue</div>
+      <div class="pl-tarefa" style="top:4094px"><span class="pl-caixa"></span>Confirmar presença dos convidados</div>
+      <div class="pl-tarefa" style="top:4158px"><span class="pl-caixa"></span>Comprar bebidas e descartáveis</div>
+    </div>
+
+    <div class="cursor" id="pl-cursor">
+      <svg viewBox="0 0 32 32"><path d="M6 3v23l6.2-5.6 4 9 4.2-1.9-4-8.8H25z" fill="#0B0B0C" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <div id="pl-inundacao" style="position:absolute;inset:0;background:var(--marinho)"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const chegada = "expo.out";
+      const camera = "power2.inOut";
+
+      // Começa no marinho que veio do botão: o cabeçalho do plano é esse mesmo marinho.
+      tl.set("#pl-inundacao", { clipPath: "inset(100% 0% 0% 0%)" }, 0);
+      tl.fromTo("#pl-topo-fundo", { scaleY: 1080 / 640 }, { scaleY: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
+      tl.fromTo("#pl-titulo .palavra", { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.07, ease: "power2.out" }, 0.2);
+      tl.fromTo("#pl-linha", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0.9);
+      tl.fromTo(".pl-acao", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: chegada }, 1.1);
+
+      // Resumo: os cartões sobem e o custo conta até o valor real.
+      tl.fromTo(".pl-resumo", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: chegada }, 1.4);
+      const custo = { v: 0 };
+      tl.fromTo(custo, { v: 0 }, { v: 2727, duration: 1.1, ease: "power3.out",
+        onUpdate: () => { document.querySelector("#pl-custo").textContent = "R$ " + Math.round(custo.v).toLocaleString("pt-BR"); } }, 1.5);
+
+      // Câmera: desce para "Comida e bebida"; as linhas entram como uma lista que se completa.
+      tl.fromTo("#pl-pagina", { y: 0 }, { y: -760, duration: 0.8, ease: camera }, 4.2);
+      tl.fromTo(".pl-s1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.4);
+      tl.fromTo(".pl-c", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 4.8);
+      tl.fromTo(".pl-b", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07, ease: chegada }, 5.4);
+
+      // Orçamento: os valores, a faixa de folga e as barras crescendo.
+      tl.fromTo("#pl-pagina", { y: -760 }, { y: -1720, duration: 0.8, ease: camera, immediateRender: false }, 9.0);
+      const custo2 = { v: 0 };
+      tl.fromTo(custo2, { v: 0 }, { v: 2727, duration: 1.0, ease: "power3.out", immediateRender: false,
+        onUpdate: () => { document.querySelector("#pl-custo-2").textContent = "R$ " + Math.round(custo2.v).toLocaleString("pt-BR"); } }, 9.7);
+      tl.fromTo("#pl-folga", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4, ease: chegada }, 10.6);
+      tl.fromTo(["#pl-b1", "#pl-b2", "#pl-b4", "#pl-b5"], { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.1, ease: chegada }, 10.9);
+
+      // Decoração: as ideias entram.
+      tl.fromTo("#pl-pagina", { y: -1720 }, { y: -2620, duration: 0.8, ease: camera, immediateRender: false }, 14.0);
+      tl.fromTo(".pl-ideia", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: chegada }, 14.6);
+
+      // Checklist: o cursor marca três tarefas; o contador e a barra acompanham.
+      tl.fromTo("#pl-pagina", { y: -2620 }, { y: -3330, duration: 0.8, ease: camera, immediateRender: false }, 17.0);
+      tl.set("#pl-progresso-ench", { scaleX: 0 }, 0);
+      tl.fromTo("#pl-cursor", { x: 1980, y: 1120 }, { x: 680, y: 290, duration: 0.6, ease: "power3.out" }, 17.6);
+      [1, 2, 3].forEach((n, i) => {
+        const t = 18.3 + i * 0.55;
+        if (i > 0) tl.fromTo("#pl-cursor", { y: 290 + (i - 1) * 64 }, { y: 290 + i * 64, duration: 0.3, ease: "power2.inOut", immediateRender: false }, t - 0.35);
+        tl.fromTo("#pl-cursor", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+        tl.fromTo(`#pl-k${n}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.4)" }, t + 0.05);
+        tl.fromTo(`#pl-r${n}`, { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, t + 0.1);
+        tl.fromTo("#pl-progresso-ench", { scaleX: i / 11 }, { scaleX: (i + 1) / 11, duration: 0.3, ease: "power2.out", immediateRender: false }, t + 0.1);
+      });
+      const feitos = { v: 0 };
+      tl.fromTo(feitos, { v: 0 }, { v: 3, duration: 1.15, ease: "steps(3)", immediateRender: false,
+        onUpdate: () => { document.querySelector("#pl-feitos").textContent = Math.round(feitos.v); } }, 18.35);
+      tl.to("#pl-cursor", { x: 2000, y: 1100, duration: 0.4, ease: "power3.in" }, 20.0);
+
+      // Recuo: a câmera mostra o plano inteiro de uma vez.
+      tl.fromTo("#pl-pagina", { y: -3330, scale: 1 }, { y: 32, scale: 0.237, duration: 1.0, ease: camera, immediateRender: false }, 20.6);
+
+      // Inundação marinho: abre a cena final.
+      tl.fromTo("#pl-inundacao", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut", immediateRender: false }, 23.3);
+
+      window.__timelines["plano"] = tl;
+    })();
+  </script>
+</template>

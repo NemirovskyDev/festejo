@@ -11,9 +11,15 @@
 ![Vite 8](https://img.shields.io/badge/Vite-8-0F1B3D?logo=vite&logoColor=white)
 ![Node 24](https://img.shields.io/badge/Node-24-0F1B3D?logo=nodedotjs&logoColor=white)
 
-[Abrir o site](https://festejo-henna.vercel.app) · [Ver um plano de exemplo](https://festejo-henna.vercel.app/plano/exemplo)
+[Abrir o site](https://festejo-henna.vercel.app) · [Ver um plano de exemplo](https://festejo-henna.vercel.app/plano/exemplo) · [Assistir ao pitch](docs/pitch/festejo-pitch.mp4)
 
 </div>
+
+## Pitch em vídeo
+
+[![Vídeo de pitch do Festejo: um churrasco para 40 pessoas planejado em quatro perguntas](docs/pitch/capa.png)](docs/pitch/festejo-pitch.mp4)
+
+Vídeo de 1min30, sem som, feito para rodar atrás da apresentação. Ele mostra o caminho completo com os números reais do plano de exemplo: do convite no grupo ao plano pronto, passando pelas quatro perguntas. O roteiro da fala que acompanha o vídeo está em [`docs/pitch/ROTEIRO-FALA.md`](docs/pitch/ROTEIRO-FALA.md), e o projeto do vídeo (HTML + GSAP, renderizado com [HyperFrames](https://hyperframes.heygen.com)) fica em [`video/`](video/).
 
 ## O que é
 
@@ -89,7 +95,8 @@ src/
   styles/           Tokens (cores, tipografia, espaçamento) e estilos globais
 worker/             Worker de IA (Node + PiAgent), roda separado do site
 scripts/            capturar-exemplo.ts: grava uma cópia fixa dos fornecedores do plano de exemplo
-docs/               Textos do site e andamento da construção
+video/              Projeto do vídeo de pitch (HyperFrames): cenas em compositions/, roteiro em SPEC.md
+docs/               Textos do site, andamento da construção e o pitch (vídeo e roteiro de fala)
 .github/            CI e modelos de issue e de pull request
 ```
 
@@ -157,6 +164,8 @@ O GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request: l
 | [`DESIGN.md`](DESIGN.md) | Sistema de design: cores, tipografia, componentes e regras |
 | [`docs/CONTEUDO.md`](docs/CONTEUDO.md) | Estrutura das páginas e todos os textos do site |
 | [`docs/PROGRESSO.md`](docs/PROGRESSO.md) | O que está pronto e o que falta |
+| [`docs/pitch/ROTEIRO-FALA.md`](docs/pitch/ROTEIRO-FALA.md) | Fala da apresentação, sincronizada com o vídeo |
+| [`video/SPEC.md`](video/SPEC.md) | Roteiro técnico do vídeo: cenas, tempos, cores e movimento |
 | [`worker/README.md`](worker/README.md) | Como subir e proteger o worker de IA |
 
 ## Créditos e licenças
