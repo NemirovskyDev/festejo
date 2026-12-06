@@ -1,0 +1,122 @@
+.passos {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.passos__trilha {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--raio-md);
+  background: var(--marinho-50);
+}
+
+.passos__deslizante {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  background: var(--branco);
+  box-shadow: var(--sombra-1), inset 0 0 0 1px var(--cinza-200);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.passos__marcador {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--esp-3);
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--cinza-500);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.passos__marcador:disabled {
+  cursor: default;
+}
+
+.passos__marcador[data-estado='atual'],
+.passos__marcador[data-estado='feito'] {
+  color: var(--marinho);
+}
+
+.passos__numero {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--cinza-300);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.passos__numero[data-estado='atual'] {
+  box-shadow: inset 0 0 0 2px var(--marinho);
+}
+
+.passos__numero[data-estado='feito'] {
+  background: var(--marinho);
+  color: var(--dourado);
+  box-shadow: none;
+}
+
+.passos__titulo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passos__contador {
+  font-size: var(--t-sm);
+  color: var(--cinza-500);
+  font-weight: 600;
+}
+
+.passos__painel {
+  outline: none;
+}
+
+/* O foco no título é para o leitor de tela anunciar o passo novo; não precisa de anel visível. */
+.passos__painel h2:focus,
+.passos__painel legend:focus,
+.passos__painel h2:focus-visible,
+.passos__painel legend:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.passos__rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--cinza-200);
+}
+
+.passos__rodape [data-oculto] {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .passos__marcador:not(:disabled):hover {
+    background: rgb(15 27 61 / 0.04);
+  }
+}

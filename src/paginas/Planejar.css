@@ -1,0 +1,313 @@
+.planejar {
+  background: linear-gradient(180deg, var(--marinho-50), var(--branco) 40%);
+  min-height: 70vh;
+}
+
+.planejar__conteiner {
+  display: grid;
+  gap: var(--esp-6);
+  max-width: 760px;
+}
+
+.planejar__cabeca {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.planejar__titulo {
+  font-size: var(--t-2xl);
+}
+
+.planejar .passos__painel > .passos__passo {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.planejar__pergunta {
+  font-size: var(--t-xl);
+}
+
+.planejar__grupo {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rotulo-grupo {
+  padding: 0;
+  margin-bottom: var(--esp-2);
+  font-weight: 600;
+  color: var(--marinho);
+}
+
+.planejar__opcional {
+  font-weight: 400;
+  color: var(--cinza-500);
+}
+
+.planejar__campo-curto {
+  max-width: 320px;
+}
+
+.planejar__ajuda {
+  margin-top: calc(var(--esp-3) * -1);
+}
+
+/* Opções em cartão: o rádio real fica por baixo (acessível e com o teclado nativo), o cartão é o rótulo. */
+.opcoes {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+/* 190 px cabe "Confraternização" sem encostar na marca de seleção. */
+.opcoes--tipos {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+}
+
+.opcoes--duas {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.opcoes--pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 56px;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1.5px solid var(--cinza-300);
+  border-radius: var(--raio-md);
+  background: var(--branco);
+  color: var(--marinho);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s var(--ease-saida);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opcao input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.opcao:active {
+  transform: scale(0.98);
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--marinho);
+  background: var(--marinho-50);
+  box-shadow: inset 0 0 0 1px var(--marinho);
+}
+
+.opcao:has(input:focus-visible) {
+  box-shadow: var(--foco);
+}
+
+.opcao__texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.opcao__marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--cinza-300);
+  color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.opcao:has(input:checked) .opcao__marca {
+  background: var(--marinho);
+  color: var(--dourado);
+  box-shadow: none;
+}
+
+.opcao--grande .opcao__texto {
+  display: grid;
+  gap: 2px;
+}
+
+.opcao--grande .opcao__texto span {
+  font-weight: 400;
+  font-size: var(--t-sm);
+  color: var(--cinza-700);
+}
+
+.opcao--pilula {
+  min-height: 48px;
+  padding: 0 var(--esp-4);
+  border-radius: var(--raio-pilula);
+}
+
+.opcao--pilula:has(input:checked) {
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+@media (hover: hover) {
+  .opcao:hover {
+    border-color: var(--cinza-500);
+  }
+}
+
+/* Contador de convidados */
+.planejar__dupla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--esp-4);
+}
+
+.contador {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: var(--esp-2);
+  align-items: center;
+}
+
+.contador__botao {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--cinza-300);
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--marinho);
+  font-size: var(--t-lg);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.contador__botao:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.contador__entrada {
+  text-align: center;
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+
+/* Caixas de seleção */
+.planejar__checar {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--marinho);
+  cursor: pointer;
+}
+
+.planejar__checar input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--marinho);
+}
+
+/* Orçamento */
+.planejar__moeda {
+  position: relative;
+}
+
+.planejar__moeda > span {
+  position: absolute;
+  left: var(--esp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  color: var(--cinza-500);
+  pointer-events: none;
+}
+
+.planejar__moeda .entrada {
+  padding-left: 3rem;
+  font-size: var(--t-lg);
+  font-weight: 600;
+}
+
+.planejar__moeda[data-desativado] {
+  opacity: 0.5;
+}
+
+.planejar__local {
+  display: flex;
+  gap: var(--esp-2);
+  align-items: flex-start;
+  font-size: var(--t-sm);
+  color: var(--cinza-700);
+}
+
+.planejar__local svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--marinho);
+}
+
+.planejar__local-nome {
+  overflow-wrap: anywhere;
+}
+
+.planejar__erro-geral {
+  margin-top: calc(var(--esp-3) * -1);
+}
+
+/* No celular, os botões Voltar e Continuar ficam presos no rodapé da tela, ao alcance do polegar. */
+@media (max-width: 640px) {
+  /* Com o teclado virtual aberto, o campo focado fica acima da barra fixa de botões, não atrás dela. */
+  html:has(.planejar .passos__rodape) {
+    scroll-padding-bottom: 6rem;
+  }
+
+  .planejar .passos__rodape {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-inline: -1.25rem;
+    padding: var(--esp-3) 1.25rem calc(var(--esp-3) + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(8px);
+  }
+
+  /* "Voltar" só ocupa o que precisa; o botão principal fica com o resto e não quebra em duas linhas. */
+  .planejar .passos__rodape .botao {
+    flex: 1 1 auto;
+    padding-inline: var(--esp-4);
+  }
+
+  .planejar .passos__rodape .botao--contorno {
+    flex: 0 0 auto;
+  }
+
+  .planejar .passos__rodape [data-oculto] {
+    display: none;
+  }
+
+  .planejar__campo-curto {
+    max-width: none;
+  }
+}

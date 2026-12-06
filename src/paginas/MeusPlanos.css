@@ -1,0 +1,180 @@
+.meus-planos {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.meus-planos__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.meus-planos__cabeca h1 {
+  font-size: var(--t-2xl);
+  outline: none;
+}
+
+.meus-planos__vazio {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-8) var(--esp-5);
+  border-radius: var(--raio-lg);
+  background: var(--marinho-50);
+  text-align: center;
+}
+
+.meus-planos__vazio h2 {
+  font-size: var(--t-xl);
+}
+
+.meus-planos__vazio p {
+  color: var(--cinza-700);
+  margin-bottom: var(--esp-3);
+}
+
+.meus-planos__icone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--marinho);
+  color: var(--dourado);
+}
+
+.meus-planos__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O link do título cobre o cartão inteiro; o botão Apagar fica por cima. */
+.cartao-plano {
+  position: relative;
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border-radius: var(--raio-md);
+  background: var(--branco);
+  box-shadow: var(--sombra-1), inset 0 0 0 1px var(--cinza-200);
+  transition: box-shadow 0.2s ease;
+}
+
+.cartao-plano:hover {
+  box-shadow: var(--sombra-2), inset 0 0 0 1px var(--cinza-300);
+}
+
+.cartao-plano h2 {
+  font-size: var(--t-lg);
+}
+
+.cartao-plano__link {
+  text-decoration: none;
+}
+
+.cartao-plano__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cartao-plano__link:focus-visible {
+  box-shadow: none;
+}
+
+.cartao-plano:has(.cartao-plano__link:focus-visible) {
+  box-shadow: var(--foco);
+}
+
+.cartao-plano__meta {
+  font-size: var(--t-sm);
+  color: var(--cinza-700);
+  overflow-wrap: anywhere;
+}
+
+.cartao-plano__progresso {
+  display: grid;
+  gap: var(--esp-1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--marinho);
+}
+
+.cartao-plano__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.cartao-plano__data {
+  font-size: var(--t-xs);
+  color: var(--cinza-500);
+}
+
+.cartao-plano__apagar {
+  position: relative;
+  z-index: 1;
+}
+
+/* Com o diálogo aberto, a página de trás não rola (no celular o arrasto mexeria no fundo). */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
+/* Diálogo de confirmação */
+.dialogo {
+  width: min(100% - 2rem, 420px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-2);
+}
+
+.dialogo::backdrop {
+  background: rgb(11 11 12 / 0.55);
+}
+
+.dialogo__conteudo {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-6);
+}
+
+.dialogo h2 {
+  font-size: var(--t-xl);
+}
+
+.dialogo p {
+  color: var(--cinza-700);
+}
+
+.dialogo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+
+.dialogo__acoes .botao {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .dialogo__conteudo {
+    padding: var(--esp-5);
+  }
+
+  .dialogo__acoes .botao {
+    flex: 1;
+    padding-inline: var(--esp-4);
+  }
+}

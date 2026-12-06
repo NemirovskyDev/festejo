@@ -1,0 +1,126 @@
+.previa {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-6);
+  border-radius: var(--raio-lg);
+  background: var(--marinho);
+  color: var(--branco);
+  box-shadow: var(--sombra-2);
+}
+
+.previa__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.previa__titulo {
+  color: var(--branco);
+  font-size: var(--t-lg);
+}
+
+.previa__selo {
+  padding: 2px var(--esp-3);
+  border-radius: var(--raio-pilula);
+  background: rgb(201 162 39 / 0.16);
+  color: var(--dourado-claro);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.previa__campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: var(--esp-3);
+}
+
+.previa__campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.previa__campo label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--dourado-claro);
+}
+
+.previa__campo select,
+.previa__campo input {
+  min-height: 46px;
+  width: 100%;
+  padding: 0 var(--esp-3);
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-sm);
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.previa__campo input[aria-invalid='true'] {
+  border-color: var(--erro-sobre-escuro);
+}
+
+.previa__erro {
+  min-height: 1.2em;
+  margin-top: calc(var(--esp-2) * -1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--erro-sobre-escuro);
+}
+
+.previa__rotulo {
+  font-size: var(--t-sm);
+  color: rgb(255 255 255 / 0.78);
+}
+
+.previa__total {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: var(--t-2xl);
+  line-height: 1.1;
+  color: var(--dourado);
+}
+
+.previa__itens {
+  display: grid;
+  gap: var(--esp-2);
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.previa__itens li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-bottom: var(--esp-2);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.previa__itens strong {
+  font-weight: 600;
+  text-align: right;
+}
+
+.previa__acao {
+  justify-self: start;
+}
+
+@media (max-width: 420px) {
+  .previa {
+    gap: var(--esp-3);
+    padding: var(--esp-5);
+  }
+
+  .previa__campos {
+    grid-template-columns: 1fr;
+  }
+
+  /* No celular a linha de erro só ocupa espaço quando tem texto: assim o total cabe na primeira tela.
+     O elemento continua no DOM (região de aviso) e o deslocamento vem da digitação, então não conta como CLS. */
+  .previa__erro:empty {
+    min-height: 0;
+  }
+}

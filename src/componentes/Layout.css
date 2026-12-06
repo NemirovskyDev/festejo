@@ -1,0 +1,121 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.cabecalho__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  min-height: 68px;
+}
+
+.cabecalho__logo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: var(--t-lg);
+  letter-spacing: -0.02em;
+  color: var(--dourado);
+  text-decoration: none;
+  /* Área de toque de 44 px sem mudar o tamanho do texto. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cabecalho__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-5);
+}
+
+.cabecalho__link {
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--t-sm);
+  padding: var(--esp-3) 0; /* chega a 44 px de altura de toque */
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.cabecalho__link:hover,
+.cabecalho__link.active {
+  border-bottom-color: var(--dourado);
+}
+
+#conteudo {
+  outline: none;
+  flex: 1;
+}
+
+.rodape {
+  background: var(--preto);
+  color: rgb(255 255 255 / 0.82);
+  font-size: var(--t-sm);
+}
+
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-block: var(--esp-6);
+}
+
+.rodape__logo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: var(--t-lg);
+  color: var(--dourado);
+}
+
+.rodape a {
+  color: var(--branco);
+}
+
+@media (max-width: 640px) {
+  .cabecalho__link--opcional {
+    display: none;
+  }
+
+  .cabecalho__nav {
+    gap: var(--esp-3);
+  }
+}
+
+.cabecalho__link,
+.cabecalho__nav .botao {
+  white-space: nowrap;
+}
+
+/* No celular o botão vira só "Planejar": o texto completo continua para o leitor de tela. */
+@media (max-width: 480px) {
+  .cabecalho__complemento {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .cabecalho__linha {
+    min-height: 60px;
+  }
+
+  .cabecalho__logo {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .cabecalho__nav .botao {
+    padding: 0 var(--esp-4);
+  }
+}
