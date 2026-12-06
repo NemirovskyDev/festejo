@@ -1,0 +1,351 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* O cabeçalho é fixo: foco, âncoras e scrollIntoView param abaixo dele em vez de esconder o alvo atrás. */
+  scroll-padding-top: var(--folga-cabecalho);
+}
+
+/* Coluna da página inteira: o conteúdo cresce e o rodapé fica no fim da tela mesmo em páginas curtas. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: var(--t-md);
+  line-height: 1.6;
+  color: var(--preto);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--marinho);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--marinho);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+  border-radius: var(--raio-sm);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: var(--esp-4);
+  top: -100px;
+  z-index: 100;
+  background: var(--dourado);
+  color: var(--preto);
+  font-weight: 600;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-sm);
+  transition: top 0.2s var(--ease-saida);
+}
+
+.pular-conteudo:focus {
+  top: var(--esp-3);
+}
+
+/* As faíscas desenham um pouco além do elemento; sem isto, perto da borda criam rolagem lateral no celular. */
+#conteudo {
+  overflow-x: clip;
+}
+
+.conteiner {
+  width: min(100% - 2.5rem, var(--largura));
+  margin-inline: auto;
+}
+
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 48px;
+  padding: 0 var(--esp-5);
+  border-radius: var(--raio-pilula);
+  border: 2px solid transparent;
+  font-weight: 600;
+  font-size: var(--t-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--ease-saida),
+    box-shadow 0.2s ease;
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao--principal {
+  background: var(--dourado);
+  color: var(--preto);
+}
+
+.botao--principal:hover {
+  background: var(--dourado-claro);
+}
+
+.botao--escuro {
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.botao--escuro:hover {
+  background: var(--marinho-700);
+}
+
+.botao--contorno {
+  background: transparent;
+  color: var(--marinho);
+  border-color: var(--marinho);
+}
+
+.botao--contorno:hover {
+  background: var(--marinho-50);
+}
+
+.botao--perigo {
+  background: var(--erro);
+  color: var(--branco);
+}
+
+.botao--perigo:hover {
+  background: #8f1e18;
+}
+
+.botao--pequeno {
+  min-height: 44px; /* alvo de toque mínimo no celular */
+  padding: 0 var(--esp-4);
+  font-size: var(--t-sm);
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.sobre-escuro :focus-visible {
+  box-shadow: var(--foco-escuro);
+}
+
+/* Formulários */
+.campo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.campo > label,
+.campo > .rotulo {
+  font-weight: 600;
+  color: var(--marinho);
+}
+
+.campo .ajuda {
+  font-size: var(--t-sm);
+  color: var(--cinza-500);
+}
+
+.entrada {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 var(--esp-4);
+  border: 1.5px solid var(--cinza-300);
+  border-radius: var(--raio-sm);
+  background: var(--branco);
+  font-size: var(--t-md);
+  transition: border-color 0.15s ease;
+}
+
+.entrada:hover {
+  border-color: var(--cinza-500);
+}
+
+.entrada:focus-visible {
+  border-color: var(--marinho);
+}
+
+.entrada[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.erro-campo {
+  color: var(--erro);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.aviso {
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-sm);
+  background: var(--marinho-50);
+  color: var(--cinza-700);
+  font-size: var(--t-sm);
+}
+
+.aviso--erro {
+  background: var(--erro-50);
+  color: var(--erro);
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: 2px var(--esp-3);
+  border-radius: var(--raio-pilula);
+  background: var(--marinho-100);
+  color: var(--marinho);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Barra de progresso (checklist do plano e cartões de Meus planos). Preenchimento marinho: dourado não vai em fundo claro. */
+.progresso {
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--marinho-50);
+  overflow: hidden;
+}
+
+.progresso::-webkit-progress-bar {
+  background: var(--marinho-50);
+}
+
+.progresso::-webkit-progress-value {
+  background: var(--marinho);
+  border-radius: var(--raio-pilula);
+  transition: width 0.4s var(--ease-saida);
+}
+
+.progresso::-moz-progress-bar {
+  background: var(--marinho);
+  border-radius: var(--raio-pilula);
+}
+
+.secao {
+  padding-block: var(--esp-8);
+}
+
+.secao__cabeca {
+  display: grid;
+  gap: var(--esp-3);
+  max-width: 44rem;
+  margin-bottom: var(--esp-6);
+}
+
+.secao__cabeca h2 {
+  font-size: var(--t-2xl);
+}
+
+.secao__cabeca p {
+  color: var(--cinza-700);
+  font-size: var(--t-lg);
+}
+
+.carregando-pagina {
+  min-height: 100vh;
+  color: var(--cinza-500);
+}
+
+/* Páginas de aviso (404, erro) */
+.pagina-aviso {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-4);
+  max-width: 40rem;
+  min-height: 50vh;
+  align-content: center;
+}
+
+.pagina-aviso h1 {
+  font-size: var(--t-2xl);
+}
+
+.pagina-aviso p {
+  color: var(--cinza-700);
+}
+
+.pagina-aviso__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+@media print {
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+}

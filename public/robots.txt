@@ -1,0 +1,6 @@
+# Planos são pessoais (ficam no navegador de cada um): só o exemplo pode aparecer em buscas.
+User-agent: *
+Allow: /
+Allow: /plano/exemplo
+Disallow: /plano/
+Disallow: /meus-planos

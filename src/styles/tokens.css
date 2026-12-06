@@ -1,0 +1,63 @@
+/*
+ * Tokens do Festejo. Paleta da Ana (branco, dourado, azul-escuro e preto), combinação "Marinho moderno".
+ * Contraste conferido: dourado sobre marinho 7,0:1; preto sobre dourado 8,0:1; branco sobre marinho 16,9:1.
+ * Dourado NUNCA sobre fundo claro, nem como texto nem como preenchimento: ele aparece sobre o marinho ou o preto,
+ * ou como fundo de botão com texto preto. Destaque em fundo claro usa o marinho.
+ */
+:root {
+  --branco: #ffffff;
+  --marinho: #0f1b3d; /* oklch(0.23 0.07 266) */
+  --marinho-700: #1b2a55;
+  --marinho-100: #e7eaf2;
+  --marinho-50: #f4f6fa;
+  --dourado: #c9a227; /* oklch(0.73 0.14 88) */
+  --dourado-claro: #e3c766;
+  --preto: #0b0b0c;
+  --cinza-700: #3a3d47;
+  --cinza-500: #5d6170; /* 6,1:1 sobre branco */
+  --cinza-300: #c9cdd8;
+  --cinza-200: #dfe2ea;
+  --erro: #b3261e;
+  --erro-50: #fdecea;
+  --erro-sobre-escuro: #ffc9c0; /* erro legível sobre o marinho (10,9:1) */
+  --sucesso: #1e6b3a;
+  --sucesso-50: #e9f4ed;
+
+  /* Cabeçalho fixo (68 px) mais um respiro: rolagem, âncoras e o mapa fixo param abaixo dele. */
+  --folga-cabecalho: 5.5rem;
+
+  --fonte-titulo: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --fonte-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala fluida: 360 px a 1440 px */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --t-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --t-2xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --t-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  --raio-sm: 8px;
+  --raio-md: 14px;
+  --raio-lg: 22px;
+  --raio-pilula: 999px;
+
+  /* Sombras em duas camadas: luz ambiente + luz direta */
+  --sombra-1: 0 1px 2px rgb(15 27 61 / 0.06), 0 2px 8px rgb(15 27 61 / 0.06);
+  --sombra-2: 0 2px 4px rgb(15 27 61 / 0.06), 0 12px 32px rgb(15 27 61 / 0.12);
+
+  --largura: 1180px;
+  --foco: 0 0 0 3px var(--branco), 0 0 0 5px var(--marinho);
+  --foco-escuro: 0 0 0 3px var(--marinho), 0 0 0 5px var(--dourado);
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
