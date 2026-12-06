@@ -41,6 +41,8 @@ Arquivo de continuidade. Se uma sessão nova assumir, leia isto, depois `PRODUCT
   - tokens `--folga-cabecalho`, `--sucesso-50` e `--erro-sobre-escuro`, e classe única `.progresso`.
   - `DESIGN.md` e `.impeccable/design.json` foram escritos.
   - Ideias do revisor ainda não feitas: as pílulas de "Escolha a sua" alimentarem a prévia, um botão dourado a menos no primeiro viewport, `::selection` com a cor da marca e o cartão órfão na grade de decoração.
+- [x] Repositório privado criado em 2026-12-06: https://github.com/NemirovskyDev/festejo (branch `main`, 7 commits).
+- [ ] Publicar na Vercel. Bloqueado: a conta da Vercel ainda não tem a "Login Connection" do GitHub (erro 400 ao ligar o repositório). Depois de conectar, rodar a ligação do projeto `festejo` (time `bernardoborges15-7431`). Não definir `VITE_AGENTE_URL` na Vercel.
 - [ ] `ecc-santa-method` antes de publicar.
 - [ ] Testar num celular de verdade (o navegador embutido só emula): teclado virtual real, `navigator.share`, "Salvar em PDF" (impressão) e o mapa com dados reais do Overpass. Em 2026-12-06 o Overpass seguia instável (principal sem resposta no navegador; espelhos com o banco fora do ar), então o mapa foi conferido com dados simulados.
 - [ ] Vídeo promocional de 1min30, sem som (depois do site).
