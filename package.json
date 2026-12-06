@@ -4,6 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Festejo: monte o plano completo da sua festa (quantidades, orçamento, decoração, fornecedores e checklist).",
+  "homepage": "https://festejo-henna.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NemirovskyDev/festejo.git"
+  },
+  "keywords": [
+    "festa",
+    "planejador",
+    "orcamento",
+    "checklist",
+    "react",
+    "vite",
+    "typescript",
+    "openstreetmap"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -1,0 +1,6 @@
+# Fim de linha sempre LF no repositório e na cópia local (acaba com os avisos de CRLF no Windows).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.woff2 binary
